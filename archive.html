@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Archive</title>
+<meta charset="utf-8" />
+<meta name="description" content="A collection of my favourite books, manga, webtoons, movies, anime and dramas." />
+<meta name="keywords" content="archive, books, manga, manhwa, webtoons, movies, anime, dramas" />
+<meta name="author" content="Ammiera Irdina" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+.archive-intro{
+text-align:center;
+padding:45px 20px 25px;
+color:#741213;
+}
+.archive-intro h1{
+font-family:gullying,sans-serif;
+font-size:48px;
+margin:10px;
+}
+.archive-intro p{
+font-family:forum,sans-serif;
+font-size:17px;
+}
+.archive-intro p:last-child{
+font-family:Arial,sans-serif;
+font-size:12px;
+font-weight:normal;
+letter-spacing:1px;
+}
+.archive-collection{
+width:90%;
+max-width:1200px;
+margin:25px auto 60px;
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:35px 25px;
+}
+.archive-card{
+min-width:0;
+text-align:center;
+color:#741213;
+font-family:forum,sans-serif;
+}
+.archive-title{
+font-family:forum,sans-serif;
+font-size:19px;
+font-weight:bold;
+margin:12px 0 5px;
+}
+.archive-category{
+display:inline-block;
+background:#BAD7B9;
+color:#741213;
+padding:5px 13px;
+border-radius:20px;
+font-size:12px;
+margin-top:7px;
+}
+.book-object{
+width:100%;
+max-width:220px;
+height:290px;
+margin:auto;
+position:relative;
+perspective:1200px;
+cursor:pointer;
+}
+.book-object:before{
+content:"";
+position:absolute;
+top:3px;
+right:-7px;
+width:7px;
+height:calc(100% - 6px);
+background:#741213;
+border-radius:0 3px 3px 0;
+box-shadow:inset -2px 0 2px rgba(255,255,255,0.35);
+z-index:0;
+}
+.book-object:after{
+content:"";
+position:absolute;
+top:5px;
+right:-4px;
+width:2px;
+height:calc(100% - 10px);
+background:#F8F9F4;
+z-index:1;
+pointer-events:none;
+}
+.book-inside{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background:#F8F9F4;
+border:3px solid #741213;
+border-radius:5px;
+box-shadow:4px 5px 10px rgba(0,0,0,0.2);
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+box-sizing:border-box;
+z-index:1;
+}
+.book-inside-content{
+width:75%;
+text-align:center;
+font-family:forum,sans-serif;
+color:#741213;
+}
+.book-inside-content h3{
+font-family:gullying,sans-serif;
+font-size:25px;
+margin-bottom:12px;
+}
+.book-inside-content p{
+font-size:14px;
+line-height:1.6;
+}
+.book-cover{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+transform-origin:left center;
+transition:transform 1.2s ease-in-out;
+transform-style:preserve-3d;
+z-index:2;
+}
+.book-cover img{
+width:100%;
+height:100%;
+object-fit:cover;
+border:3px solid #741213;
+border-radius:5px;
+box-sizing:border-box;
+box-shadow:4px 5px 10px rgba(0,0,0,0.2);
+backface-visibility:visible;
+}
+.book-cover.opened{
+transform:rotateY(-155deg);
+}
+.book-object:hover{
+transform:translateY(-5px);
+transition:0.3s;
+}
+.movie-object{
+width:100%;
+max-width:220px;
+height:290px;
+margin:auto;
+position:relative;
+overflow:hidden;
+border:4px solid #741213;
+border-radius:5px;
+box-shadow:4px 5px 10px rgba(0,0,0,0.2);
+cursor:pointer;
+transition:0.3s;
+}
+.movie-object img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+.movie-object:hover{
+transform:translateY(-8px);
+box-shadow:7px 10px 15px rgba(0,0,0,0.25);
+}
+.movie-object:after{
+content:"▶";
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:55px;
+height:55px;
+line-height:55px;
+text-align:center;
+color:white;
+background:rgba(116,18,19,0.85);
+border-radius:50%;
+font-size:22px;
+opacity:0;
+transition:0.3s;
+}
+.movie-object:hover:after{
+opacity:1;
+}
+.details-overlay{
+display:none;
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+background:rgba(35,20,18,0.78);
+z-index:2000;
+justify-content:center;
+align-items:center;
+padding:20px;
+box-sizing:border-box;
+}
+.details-overlay.show{
+display:flex;
+}
+.details-box{
+width:90%;
+max-width:850px;
+max-height:90vh;
+overflow-y:auto;
+background:#fff9ed;
+border:5px solid #741213;
+border-radius:12px;
+padding:25px;
+position:relative;
+box-sizing:border-box;
+color:#741213;
+text-align:center;
+box-shadow:0 10px 35px rgba(0,0,0,0.35);
+}
+.close-details{
+position:sticky;
+top:0;
+float:right;
+border:none;
+background:#741213;
+color:white;
+width:35px;
+height:35px;
+border-radius:50%;
+font-size:23px;
+cursor:pointer;
+z-index:5;
+}
+.details-box h2{
+font-family:gullying,sans-serif;
+font-size:35px;
+margin:15px 35px 5px;
+}
+.details-subtitle{
+font-family:forum,sans-serif;
+font-size:15px;
+margin-bottom:20px;
+line-height:1.7;
+}
+.details-content{
+clear:both;
+padding:10px 5px 20px;
+font-family:forum,sans-serif;
+min-height:250px;
+}
+.details-content h3{
+font-family:gullying,sans-serif;
+font-size:26px;
+}
+.details-content img{
+display:block;
+max-width:100%;
+max-height:420px;
+object-fit:contain;
+margin:15px auto;
+border:3px solid #741213;
+border-radius:8px;
+}
+.details-content video{
+display:block;
+width:100%;
+max-width:600px;
+max-height:420px;
+margin:15px auto;
+border:3px solid #741213;
+border-radius:8px;
+background:#000;
+}
+.details-tabs{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+margin:20px 0;
+}
+.details-tabs button{
+border:2px solid #741213;
+background:#BAD7B9;
+color:#741213;
+padding:10px 17px;
+font-family:forum,sans-serif;
+font-size:15px;
+cursor:pointer;
+}
+.details-tabs button.active{
+background:#741213;
+color:white;
+}
+.empty-media{
+padding:35px 15px;
+border:2px dashed #741213;
+background:#f7efdf;
+border-radius:8px;
+font-size:16px;
+}
+.video-error{
+padding:25px 15px;
+border:2px dashed #741213;
+background:#f7efdf;
+border-radius:8px;
+font-family:forum,sans-serif;
+line-height:1.6;
+}
+@media(max-width:900px){
+.archive-collection{
+grid-template-columns:repeat(3,1fr);
+}
+}
+@media(max-width:650px){
+.archive-collection{
+grid-template-columns:repeat(2,1fr);
+width:94%;
+gap:25px 12px;
+}
+.book-object,.movie-object{
+height:240px;
+}
+.archive-intro h1{
+font-size:36px;
+}
+.details-box{
+width:96%;
+padding:15px;
+}
+.details-box h2{
+font-size:27px;
+}
+}
+@media(max-width:400px){
+.book-object,.movie-object{
+height:205px;
+}
+.archive-title{
+font-size:17px;
+}
+}
+</style>
+</head>
+<body>
+<a name="top"></a>
+<div id="progress-container">
+<div id="progress-bar"></div>
+</div>
+<table width="100%" border="0" cellpadding="15" cellspacing="0" bgcolor="#BAD7B9">
+<tr>
+<td align="center"><a href="index.html" class="menulink">Home</a></td>
+<td align="center"><a href="aboutme.html" class="menulink">About Me</a></td>
+<td align="center"><a href="familyfriends.html" class="menulink">Family &amp; Friends</a></td>
+<td align="center"><a href="archive.html" class="menulink">Archive</a></td>
+<td align="center"><a href="favourites.html" class="menulink">Favourites</a></td>
+<td align="center"><a href="gallery.html" class="menulink">Gallery</a></td>
+<td align="center"><a href="quotes.html" class="menulink">Quotes</a></td>
+</tr>
+</table>
+<div class="archive-intro">
+<h1>My Little Archive</h1>
+<p>I'm a mosaic of all the media I have consumed</p>
+<p>Click on a cover to take a closer look</p>
+</div>
+<div class="archive-collection" id="archive-collection"></div>
+<div class="details-overlay" id="details-overlay">
+<div class="details-box">
+<button class="close-details" onclick="closeDetails()">×</button>
+<h2 id="details-title"></h2>
+<div class="details-subtitle" id="details-subtitle"></div>
+<div class="details-tabs">
+<button class="active" id="scene-tab" onclick="showDetailsPage('scene')">Favourite Scene</button>
+<button id="character-tab" onclick="showDetailsPage('character')">Favourite Character</button>
+</div>
+<div class="details-content" id="details-content"></div>
+</div>
+</div>
+<table width="100%" border="0" cellpadding="15" cellspacing="0" bgcolor="#BAD7B9">
+<tr>
+<td width="15%" align="left">
+<a href="familyfriends.html">
+<img src="images/leftbutton.png" alt="Previous page" width="35" />
+</a>
+</td>
+<td align="center">
+<a href="#top">
+<img src="images/topbutton.png" alt="Back to top" width="120" />
+</a>
+</td>
+<td width="15%" align="right">
+<a href="favourites.html">
+<img src="images/rightbutton.png" alt="Next page" width="35" />
+</a>
+</td>
+</tr>
+</table>
+<script>
+var archiveItems = [
+{
+title:"Angel's Last Mission: Love",
+alternative:"",
+category:"K-Drama",
+creator:"Written by Choi Yoon-kyo",
+image:"images/angel.jpeg",
+character:"images/angel2.jpeg",
+scene:"video/angel.mp4",
+style:"movie"
+},
+{
+title:"Chiikawa the Movie: The Secret of the Mermaid Island",
+alternative:"",
+category:"Anime Movie",
+creator:"Based on Chiikawa by Nagano",
+image:"images/chiikawa.jpeg",
+character:"images/usagi.jpeg",
+scene:"video/usagi.mp4",
+style:"movie"
+},
+{
+title:"Eiffel... I'm in Love",
+alternative:"",
+category:"Indonesian Movie",
+creator:"Directed by Nasri Cheppy and written by Rachmania Arunita",
+image:"images/eiffel.jpeg",
+character:"images/adit.jpeg",
+scene:"video/adit.mp4",
+style:"movie"
+},
+{
+title:"Fog Land",
+alternative:"",
+category:"Webtoon",
+creator:"Created by POGO",
+image:"images/fog.jpg",
+character:"images/fog1.jpeg",
+scene:"images/fog2.jpeg",
+style:"book"
+},
+{
+title:"Fruits Basket",
+alternative:"フルーツバスケット",
+category:"Manga",
+creator:"Written and illustrated by Natsuki Takaya",
+image:"images/fruba.jpg",
+character:"images/fruba1.jpg",
+scene:"video/fruba.mp4",
+style:"book"
+},
+{
+title:"Futarijime Romantic",
+alternative:"ふたりじめロマンチック",
+category:"Manga",
+creator:"Written and illustrated by Chihiro Kanisawa",
+image:"images/romantic.jpg",
+character:"images/romantic1.jpeg",
+scene:"images/romantic.jpeg",
+style:"book"
+},
+{
+title:"Gokurakugai",
+alternative:"極楽街",
+category:"Manga",
+creator:"Written and illustrated by Yuto Sano",
+image:"images/gokurakugai.jpg",
+character:"images/kai.jpeg",
+scene:"images/gokurakugai2.jpeg",
+style:"book"
+},
+{
+title:"How I Met My Soulmate",
+alternative:"",
+category:"Manga",
+creator:"Written and illustrated by Anashin",
+image:"images/met.jpeg",
+character:"images/soul.jpeg",
+scene:"images/akani.jpeg",
+style:"book"
+},
+{
+title:"I'm Not a Robot",
+alternative:"I Am Not a Robot",
+category:"K-Drama",
+creator:"Written by Kim Sun-mi",
+image:"images/robot.jpeg",
+character:"images/robot1.jpeg",
+scene:"video/robot.mp4",
+style:"movie"
+},
+{
+title:"Mashle: Magic and Muscles",
+alternative:"",
+category:"Manga",
+creator:"Written and illustrated by Hajime Kōmoto",
+image:"images/mashle.jpg",
+character:"images/mash.jpeg",
+scene:"images/mash1.jpeg",
+style:"book"
+},
+{
+title:"Maybe Meant to Be",
+alternative:"",
+category:"Manhwa",
+creator:"Written by honeyskein and illustrated by damcho",
+image:"images/maybe.jpg",
+character:"images/maybe3.jpg",
+scene:"images/maybe2.jpeg",
+style:"book"
+},
+{
+title:"Megane, Tokidoki, Yankee-kun",
+alternative:"メガネ、時々、ヤンキーくん / Glasses With a Chance of Delinquent",
+category:"Manga",
+creator:"Written and illustrated by Naruki",
+image:"images/yankee.jpg",
+character:"images/yanke.jpeg",
+scene:"images/yank.jpeg",
+style:"book"
+},
+{
+title:"Mystic Pop-up Bar",
+alternative:"쌍갑포차",
+category:"K-Drama",
+creator:"Written by Ha Yoon-ah",
+image:"images/pop.jpeg",
+character:"images/pop1.jpeg",
+scene:"video/pop.mp4",
+style:"movie"
+},
+{
+title:"No Home",
+alternative:"집이 없어",
+category:"Webtoon",
+creator:"Created by Wanan",
+image:"images/home.jpg",
+character:"images/home2.jpeg",
+scene:"images/home1.jpeg",
+style:"book"
+},
+{
+title:"Pitch Perfect 1, 2 & 3",
+alternative:"",
+category:"Movie Trilogy",
+creator:"Directed by Jason Moore (first film); written by Kay Cannon (first film)",
+image:"images/pitch.jpeg",
+character:"images/pitch1.jpg",
+scene:"video/pitch.mp4",
+style:"movie"
+},
+{
+title:"School 2017",
+alternative:"학교 2017",
+category:"K-Drama",
+creator:"Written by Jung Chan-mi and Kim Seung-won",
+image:"images/2017.jpeg",
+character:"images/20171.jpeg",
+scene:"video/2017.mp4",
+style:"movie"
+},
+{
+title:"Strong Woman Do Bong-soon",
+alternative:"Strong Woman Bong-soon",
+category:"K-Drama",
+creator:"Written by Baek Mi-kyung",
+image:"images/strong.jpeg",
+character:"images/strong1.jpeg",
+scene:"video/strong.mp4",
+style:"movie"
+},
+{
+title:"Superstore",
+alternative:"",
+category:"Sitcom",
+creator:"Created by Justin Spitzer",
+image:"images/super.jpeg",
+character:"images/dina.jpeg",
+scene:"video/super.mp4",
+style:"movie"
+},
+{
+title:"The Little Prince",
+alternative:"",
+category:"Novella",
+creator:"Written by Antoine de Saint-Exupéry",
+image:"images/prince.jpg",
+character:"images/lil.jpeg",
+scene:"video/lil.mp4",
+style:"book"
+},
+{
+title:"The Uncanny Counter",
+alternative:"경이로운 소문",
+category:"K-Drama",
+creator:"Based on the webtoon by Jang Yi",
+image:"images/counter.jpeg",
+character:"images/canny.jpeg",
+scene:"video/canny.mp4",
+style:"movie"
+},
+{
+title:"Veil",
+alternative:"",
+category:"Manga",
+creator:"Written and illustrated by Kotteri (Ikumi Fukuda / イクミ フクダ)",
+image:"images/veil.jpg",
+character:"images/veil2.jpeg",
+scene:"images/veil1.jpeg",
+style:"book"
+},
+{
+title:"Weightlifting Fairy Kim Bok-joo",
+alternative:"",
+category:"K-Drama",
+creator:"Written by Yang Hee-seung",
+image:"images/fairy.jpeg",
+character:"images/weight.jpg",
+scene:"video/fairy.mp4",
+style:"movie"
+},
+{
+title:"Welcome to Waikiki",
+alternative:"",
+category:"K-Drama",
+creator:"Written by Kim Ki-ho and Song Ji-eun",
+image:"images/welcome.jpeg",
+character:"images/waikiki.jpg",
+scene:"video/waikiki.mp4",
+style:"movie"
+},
+{
+title:"Who Are You: School 2015",
+alternative:"후아유: 학교 2015",
+category:"K-Drama",
+creator:"Written by Kim Min-jung and Im Ye-jin",
+image:"images/2015.jpeg",
+character:"images/20151.jpeg",
+scene:"video/2015.mp4",
+style:"movie"
+},
+{
+title:"Zeikin de Katta Hon",
+alternative:"税金で買った本 / Books Bought With Taxes",
+category:"Manga",
+creator:"Written by Zuino and illustrated by Kei Keiyama",
+image:"images/zeikin.jpg",
+character:"images/zeikin2.jpeg",
+scene:"images/zeikin1.jpeg",
+style:"book"
+}
+];
+
+var selectedItem = null;
+var currentlyOpenBook = null;
+var openTimer = null;
+
+function isVideo(file){
+return file && file.toLowerCase().endsWith(".mp4");
+}
+
+function createArchive(){
+var collection = document.getElementById("archive-collection");
+archiveItems.forEach(function(item,index){
+var card = document.createElement("div");
+card.className = "archive-card";
+var visual = "";
+if(item.style === "book"){
+visual = '<div class="book-object" onclick="openItem(' + index + ',this)"><div class="book-inside"><div class="book-inside-content"><h3>' + item.title + '</h3><p>' + item.creator + '</p></div></div><div class="book-cover"><img src="' + item.image + '" alt="' + item.title + ' book cover"></div></div>';
+}else{
+visual = '<div class="movie-object" onclick="openItem(' + index + ',this)"><img src="' + item.image + '" alt="' + item.title + ' poster"></div>';
+}
+card.innerHTML = visual + '<div class="archive-title">' + item.title + '</div><div class="archive-category">' + item.category + '</div>';
+collection.appendChild(card);
+});
+}
+
+function openItem(index,element){
+if(openTimer){
+clearTimeout(openTimer);
+openTimer = null;
+}
+selectedItem = archiveItems[index];
+if(selectedItem.style === "book"){
+var cover = element.querySelector(".book-cover");
+if(cover.classList.contains("opened")){
+return;
+}
+if(currentlyOpenBook && currentlyOpenBook !== cover){
+currentlyOpenBook.classList.remove("opened");
+}
+cover.classList.add("opened");
+currentlyOpenBook = cover;
+document.getElementById("details-title").innerHTML = selectedItem.title;
+var subtitle = selectedItem.category;
+if(selectedItem.alternative){
+subtitle += " · " + selectedItem.alternative;
+}
+subtitle += "<br>" + selectedItem.creator;
+document.getElementById("details-subtitle").innerHTML = subtitle;
+openTimer = setTimeout(function(){
+if(selectedItem && selectedItem.style === "book"){
+document.getElementById("details-overlay").classList.add("show");
+document.body.style.overflow = "hidden";
+showDetailsPage("scene");
+}
+openTimer = null;
+},1200);
+}else{
+if(currentlyOpenBook){
+currentlyOpenBook.classList.remove("opened");
+currentlyOpenBook = null;
+}
+document.getElementById("details-title").innerHTML = selectedItem.title;
+var subtitle = selectedItem.category;
+if(selectedItem.alternative){
+subtitle += " · " + selectedItem.alternative;
+}
+subtitle += "<br>" + selectedItem.creator;
+document.getElementById("details-subtitle").innerHTML = subtitle;
+document.getElementById("details-overlay").classList.add("show");
+document.body.style.overflow = "hidden";
+showDetailsPage("scene");
+}
+}
+
+function showDetailsPage(page){
+if(!selectedItem){
+return;
+}
+document.getElementById("scene-tab").classList.remove("active");
+document.getElementById("character-tab").classList.remove("active");
+document.getElementById(page + "-tab").classList.add("active");
+var content = document.getElementById("details-content");
+if(page === "scene"){
+if(selectedItem.scene){
+if(isVideo(selectedItem.scene)){
+content.innerHTML = '<h3>My Favourite Scene</h3><video controls playsinline preload="metadata"><source src="' + selectedItem.scene + '" type="video/mp4">Your browser does not support this video.</video><div class="video-error" style="display:none;" id="video-error">This video could not be played. Please check that the file exists and is saved in the correct folder.</div>';
+var video = content.querySelector("video");
+video.addEventListener("error",function(){
+document.getElementById("video-error").style.display = "block";
+});
+video.load();
+}else{
+content.innerHTML = '<h3>My Favourite Scene</h3><img src="' + selectedItem.scene + '" alt="Favourite scene from ' + selectedItem.title + '">';
+}
+}else{
+content.innerHTML = '<div class="empty-media">My favourite scene will be added here</div>';
+}
+}
+if(page === "character"){
+if(selectedItem.character){
+content.innerHTML = '<h3>My Favourite Character</h3><img src="' + selectedItem.character + '" alt="Favourite character from ' + selectedItem.title + '">';
+}else{
+content.innerHTML = '<div class="empty-media">My favourite character will be added here</div>';
+}
+}
+}
+
+function closeDetails(){
+if(openTimer){
+clearTimeout(openTimer);
+openTimer = null;
+}
+var video = document.querySelector("#details-content video");
+if(video){
+video.pause();
+}
+document.getElementById("details-overlay").classList.remove("show");
+document.body.style.overflow = "auto";
+if(currentlyOpenBook){
+currentlyOpenBook.classList.remove("opened");
+currentlyOpenBook = null;
+}
+selectedItem = null;
+}
+
+document.getElementById("details-overlay").addEventListener("click",function(event){
+if(event.target === this){
+closeDetails();
+}
+});
+
+document.addEventListener("keydown",function(event){
+if(event.key === "Escape"){
+closeDetails();
+}
+});
+
+window.onscroll = function(){
+var scrollTop = document.documentElement.scrollTop;
+var scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+var progress = 0;
+if(scrollHeight > 0){
+progress = (scrollTop / scrollHeight) * 100;
+}
+document.getElementById("progress-bar").style.width = progress + "%";
+};
+
+createArchive();
+</script>
+</body>
+</html>

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>About Me</title>
+<meta charset="utf-8" />
+<meta name="description" content="Get to know Ammiera Irdina, her background, education, interests and little moments." />
+<meta name="keywords" content="about me, background, personality, education, interests" />
+<meta name="author" content="Ammiera Irdina" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+@font-face{
+font-family:sanangel;
+src:url("fonts/sanangel.otf") format("opentype");
+font-weight:normal;
+font-style:normal;
+}
+.meimei-screen{
+text-align:center;
+min-height:85vh;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+.meimei-container{
+position:relative;
+width:90%;
+max-width:450px;
+margin:auto;
+}
+.meimei-picture{
+display:block;
+width:100%;
+height:auto;
+}
+.paw-button{
+position:absolute;
+bottom:15%;
+right:42%;
+padding:9px 0;
+background:transparent;
+color:#ffffff;
+border:none;
+font-family:forum,sans-serif;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+white-space:nowrap;
+}
+#about-content{
+display:none;
+width:1050px;
+max-width:94%;
+margin:40px auto;
+}
+.about-card{
+background:transparent;
+border:none;
+padding:30px 0;
+margin:0;
+box-shadow:none;
+}
+.about-card h2{
+font-family:gullying,sans-serif;
+font-size:30px;
+color:#610000;
+}
+.about-card p{
+font-family:forum,sans-serif;
+font-size:16px;
+color:#610000;
+line-height:1.9;
+}
+.video-section{
+text-align:center;
+padding:25px 0 55px;
+}
+.video-section h2{
+font-size:34px;
+}
+.video-container{
+position:relative;
+width:75%;
+max-width:480px;
+margin:25px auto;
+border:none;
+border-radius:18px;
+background:#000000;
+overflow:hidden;
+}
+.about-video{
+width:100%;
+display:block;
+border-radius:12px;
+}
+.video-play-button{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:70px;
+height:70px;
+border:none;
+border-radius:50%;
+background:rgba(97,0,0,0.88);
+color:white;
+font-size:30px;
+display:flex;
+justify-content:center;
+align-items:center;
+cursor:pointer;
+}
+.video-container.playing .video-play-button{
+opacity:0;
+pointer-events:none;
+}
+.video-container.paused .video-play-button{
+opacity:1;
+pointer-events:auto;
+}
+.video-caption{
+text-align:center;
+font-family:kayce,sans-serif;
+font-size:16px;
+}
+.collage-section{
+position:relative;
+z-index:1;
+margin:35px 0 60px;
+min-height:660px;
+padding:45px 35px;
+background-color:#eaeaaa;
+border:2px solid #667d01;
+box-shadow:5px 6px 0 rgba(97,0,0,0.12);
+overflow:visible;
+}
+.collage-section:before{
+content:"";
+position:absolute;
+inset:0;
+background-image:
+linear-gradient(rgba(97,0,0,0.06) 1px,transparent 1px),
+linear-gradient(90deg,rgba(97,0,0,0.06) 1px,transparent 1px);
+background-size:24px 24px;
+pointer-events:none;
+}
+.fb-sticker{
+position:absolute;
+top:-65px;
+left:-65px;
+width:220px;
+height:auto;
+z-index:999;
+transform:rotate(-8deg);
+}
+.collage-title{
+position:relative;
+text-align:center;
+margin-bottom:20px;
+}
+.collage-title .small-title{
+font-family:kayce,sans-serif;
+font-size:22px;
+color:#ad1f07;
+}
+.collage-title h1{
+font-family:gullying,sans-serif;
+font-size:65px;
+line-height:1;
+color:#610000;
+margin:8px 0;
+text-shadow:3px 3px #9eb200;
+}
+.collage-title .title-note{
+font-family:kayce,sans-serif;
+font-size:18px;
+color:#667d01;
+}
+.collage-main{
+position:relative;
+display:grid;
+grid-template-columns:1fr 1.15fr 1fr;
+gap:20px;
+align-items:center;
+min-height:440px;
+}
+.collage-side{
+display:flex;
+flex-direction:column;
+gap:25px;
+align-items:center;
+}
+.paper-note{
+position:relative;
+background:#610000;
+padding:18px;
+width:100%;
+max-width:230px;
+color:#eaeaaa;
+box-shadow:3px 5px 10px rgba(97,0,0,0.18);
+transform:rotate(-3deg);
+}
+.paper-note:nth-child(2){
+transform:rotate(3deg);
+background:#667d01;
+}
+.collage-side:first-child .paper-note:nth-child(2){
+background:#ad1f07;
+}
+.collage-side:last-child .paper-note:nth-child(2){
+background:#9eb200;
+}
+.paper-note h3{
+font-family:gullying,sans-serif;
+font-size:22px;
+margin:5px 0 10px;
+color:#eaeaaa;
+}
+.paper-note p{
+font-family:forum,sans-serif;
+font-size:15px;
+line-height:1.7;
+margin:5px 0;
+color:#eaeaaa;
+}
+.note-label{
+font-family:kayce,sans-serif;
+font-size:17px;
+color:#eaeaaa;
+}
+.photo-collage-center{
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px 10px;
+}
+.main-photo-frame{
+position:relative;
+background:#ad1f07;
+padding:13px 13px 45px;
+width:100%;
+max-width:320px;
+border-radius:18px;
+box-shadow:0 8px 18px rgba(97,0,0,0.2);
+transform:rotate(2deg);
+overflow:hidden;
+}
+.main-photo-frame:before{
+content:"";
+position:absolute;
+width:85px;
+height:25px;
+background:#667d01;
+top:-12px;
+left:38%;
+transform:rotate(-7deg);
+}
+.photo-stack-area{
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:0;
+}
+.photo-stack{
+position:relative;
+width:280px;
+height:350px;
+cursor:pointer;
+perspective:1000px;
+}
+.stack-photo{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+border:none;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(97,0,0,0.18);
+transition:transform 0.55s ease,opacity 0.55s ease;
+opacity:1;
+background:#667d01;
+}
+.stack-photo.current{
+z-index:3;
+transform:rotate(-3deg);
+}
+.stack-photo.next{
+z-index:2;
+transform:rotate(5deg) translate(9px,4px);
+}
+.stack-photo.back{
+z-index:1;
+transform:rotate(-8deg) translate(-9px,7px);
+}
+.stack-photo.hidden{
+z-index:0;
+transform:rotate(-8deg) translate(-9px,7px);
+}
+.stack-photo.leaving{
+z-index:4;
+transform:translateX(120%) rotate(18deg);
+opacity:0;
+}
+.photo-stack:hover .stack-photo.next{
+transform:rotate(8deg) translate(13px,7px);
+}
+.photo-stack:hover .stack-photo.back{
+transform:rotate(-10deg) translate(-13px,10px);
+}
+.collage-sticker{
+position:absolute;
+font-family:gullying,sans-serif;
+font-size:30px;
+color:#ad1f07;
+}
+.sticker-two{
+bottom:15px;
+right:20px;
+transform:rotate(10deg);
+color:#667d01;
+}
+.collage-bottom{
+position:relative;
+text-align:center;
+border-top:1px dashed #667d01;
+margin-top:30px;
+padding-top:20px;
+}
+.collage-bottom p{
+font-family:kayce,sans-serif;
+font-size:20px;
+color:#610000;
+}
+.quote-section{
+position:relative;
+max-width:850px;
+margin:80px auto 65px;
+padding:35px 30px;
+text-align:center;
+}
+.quote-section:before,
+.quote-section:after{
+content:"";
+display:block;
+width:100px;
+height:1px;
+background:#ad1f07;
+margin:0 auto;
+}
+.quote-section:before{
+margin-bottom:35px;
+}
+.quote-section:after{
+margin-top:35px;
+}
+.quote-mark{
+font-family:Georgia,serif;
+font-size:100px;
+color:#9eb200;
+line-height:0.6;
+margin-bottom:15px;
+}
+.quote-text{
+font-family:sanangel,sans-serif !important;
+font-size:34px !important;
+color:#610000;
+line-height:1.6;
+}
+.quote-small{
+font-family:Arial,sans-serif !important;
+font-size:15px !important;
+font-weight:bold;
+letter-spacing:1px;
+color:#667d01;
+margin-top:25px;
+}
+@media(max-width:800px){
+.collage-main{
+grid-template-columns:1fr;
+gap:25px;
+}
+.collage-side{
+flex-direction:row;
+flex-wrap:wrap;
+justify-content:center;
+}
+.paper-note{
+max-width:180px;
+}
+.photo-collage-center{
+order:-1;
+}
+.collage-section{
+padding:30px 15px;
+}
+.collage-title h1{
+font-size:45px;
+}
+}
+@media(max-width:600px){
+#about-content{
+max-width:92%;
+margin:25px auto;
+}
+.about-card{
+padding:30px 0;
+}
+.collage-title h1{
+font-size:38px;
+}
+.photo-stack{
+width:220px;
+height:290px;
+}
+.main-photo-frame{
+max-width:250px;
+}
+.paper-note{
+max-width:145px;
+padding:13px;
+}
+.paper-note h3{
+font-size:18px;
+}
+.paper-note p{
+font-size:13px;
+}
+.quote-text{
+font-size:27px !important;
+}
+.quote-section{
+padding:30px 15px;
+}
+.video-container{
+width:90%;
+border:none;
+border-radius:15px;
+}
+.video-play-button{
+width:60px;
+height:60px;
+font-size:25px;
+}
+.about-card p{
+font-size:15px;
+}
+.fb-sticker{
+width:170px;
+top:-50px;
+left:-50px;
+z-index:999;
+}
+}
+</style>
+</head>
+<body>
+<a name="top"></a>
+<div id="progress-container">
+<div id="progress-bar"></div>
+</div>
+<table width="100%" border="0" cellpadding="15" cellspacing="0" bgcolor="#BAD7B9">
+<tr>
+<td align="center"><a href="index.html" class="menulink">Home</a></td>
+<td align="center"><a href="aboutme.html" class="menulink">About Me</a></td>
+<td align="center"><a href="familyfriends.html" class="menulink">Family &amp; Friends</a></td>
+<td align="center"><a href="archive.html" class="menulink">Archive</a></td>
+<td align="center"><a href="favourites.html" class="menulink">Favourites</a></td>
+<td align="center"><a href="gallery.html" class="menulink">Gallery</a></td>
+<td align="center"><a href="quotes.html" class="menulink">Quotes</a></td>
+</tr>
+</table>
+<audio id="background-music" loop autoplay>
+<source src="music/weezer.mpeg" type="audio/mpeg">
+Your browser does not support audio playback.
+</audio>
+<div class="meimei-screen" id="meimei-screen">
+<div class="meimei-container">
+<img src="images/meimei.png" alt="Mei Mei the snow leopard" class="meimei-picture" />
+<button class="paw-button" onclick="revealAbout()">
+*paw me*
+</button>
+</div>
+</div>
+<div id="about-content">
+<div class="about-card video-section">
+<h2>Me, Myself &amp; I</h2>
+<div class="video-container paused" id="video-container">
+<video class="about-video" id="about-video" preload="metadata">
+<source src="video/aboutme.mp4" type="video/mp4">
+Your browser does not support video playback.
+</video>
+<button type="button" class="video-play-button" id="video-play-button" aria-label="Play video" onclick="toggleVideo()">
+<span id="video-button-icon">▶</span>
+</button>
+</div>
+<p class="video-caption">A little glimpse into my world.</p>
+</div>
+<div class="about-card collage-section">
+<img src="images/fb.png" alt="" class="decoration" />
+<div class="collage-title">
+<p class="small-title">a little introduction</p>
+<h1>ABOUT ME</h1>
+<p class="title-note">the person behind this little space</p>
+</div>
+<div class="collage-main">
+<div class="collage-side">
+<div class="paper-note">
+<h3>Who am I?</h3>
+<p>I'm Ammiera Irdina, 21 years old.</p>
+<p>A student, a memory collector, and someone who finds joy in the little things.</p>
+</div>
+<div class="paper-note">
+<h3>Currently</h3>
+<p>Pursuing a Diploma in Library Informatics at UiTM Kedah.</p>
+<p class="note-label">2025 – present</p>
+</div>
+</div>
+<div class="photo-collage-center">
+<div class="main-photo-frame">
+<div class="photo-stack-area">
+<div class="photo-stack" id="photo-stack" onclick="nextPhoto()">
+<img src="images/me1.jpeg" alt="Ammiera Irdina photo 1" class="stack-photo current" />
+<img src="images/me2.jpeg" alt="Ammiera Irdina photo 2" class="stack-photo next" />
+<img src="images/me3.jpeg" alt="Ammiera Irdina photo 3" class="stack-photo back" />
+<img src="images/me4.jpeg" alt="Ammiera Irdina photo 4" class="stack-photo hidden" />
+<img src="images/me5.jpeg" alt="Ammiera Irdina photo 5" class="stack-photo hidden" />
+<img src="images/me6.jpeg" alt="Ammiera Irdina photo 6" class="stack-photo hidden" />
+<img src="images/me7.jpeg" alt="Ammiera Irdina photo 7" class="stack-photo hidden" />
+<img src="images/me8.jpeg" alt="Ammiera Irdina photo 8" class="stack-photo hidden" />
+</div>
+</div>
+</div>
+</div>
+<div class="collage-side">
+<div class="paper-note">
+<h3>Likes</h3>
+<p>Enjoying music, getting lost in stories, capturing moments through photography and exploring different creative interests. I also love discovering new things and finding inspiration in everyday life.</p>
+</div>
+<div class="paper-note">
+<h3>Little things</h3>
+<p>I find comfort in the little things, having something to look forward to, revisiting old memories and appreciating the quiet moments that make life special.</p>
+</div>
+</div>
+<span class="collage-sticker sticker-two">♡</span>
+</div>
+<div class="collage-bottom">
+<p>click the photos to see more</p>
+</div>
+</div>
+<div class="about-card quote-section">
+<div class="quote-mark">“</div>
+<p class="quote-text">
+I am a library of everything i have ever loved.
+</p>
+<p class="quote-small">
+a little reminder to appreciate the things that make life mine
+</p>
+</div>
+</div>
+<table width="100%" border="0" cellpadding="15" cellspacing="0" bgcolor="#BAD7B9">
+<tr>
+<td width="15%" align="left">
+<a href="index.html">
+<img src="images/leftbutton.png" alt="Previous page" width="35" />
+</a>
+</td>
+<td align="center">
+<a href="#top">
+<img src="images/topbutton.png" alt="Back to top" width="120" />
+</a>
+</td>
+<td width="15%" align="right">
+<a href="familyfriends.html">
+<img src="images/rightbutton.png" alt="Next page" width="35" />
+</a>
+</td>
+</tr>
+</table>
+<script>
+var music = document.getElementById("background-music");
+function revealAbout(){
+music.pause();
+music.currentTime = 0;
+document.getElementById("meimei-screen").style.display="none";
+document.getElementById("about-content").style.display="block";
+window.scrollTo(0,0);
+}
+var currentPhoto = 0;
+var photos = document.querySelectorAll(".stack-photo");
+var photoAnimating = false;
+function arrangePhotos(){
+photos.forEach(function(photo,index){
+photo.classList.remove("current","next","back","hidden","leaving");
+var position = (index-currentPhoto+photos.length)%photos.length;
+if(position===0){
+photo.classList.add("current");
+}
+else if(position===1){
+photo.classList.add("next");
+}
+else if(position===2){
+photo.classList.add("back");
+}
+else{
+photo.classList.add("hidden");
+}
+});
+}
+function nextPhoto(){
+if(photoAnimating || photos.length===0){
+return;
+}
+photoAnimating=true;
+var oldPhoto=photos[currentPhoto];
+oldPhoto.classList.remove("current");
+oldPhoto.classList.add("leaving");
+currentPhoto=(currentPhoto+1)%photos.length;
+var newPhoto=photos[currentPhoto];
+newPhoto.classList.remove("next");
+newPhoto.classList.add("current");
+var followingPhoto=photos[(currentPhoto+1)%photos.length];
+followingPhoto.classList.remove("back");
+followingPhoto.classList.add("next");
+setTimeout(function(){
+oldPhoto.classList.remove("leaving");
+arrangePhotos();
+photoAnimating=false;
+},550);
+}
+var aboutVideo=document.getElementById("about-video");
+var videoContainer=document.getElementById("video-container");
+var videoButtonIcon=document.getElementById("video-button-icon");
+function toggleVideo(){
+if(aboutVideo.paused){
+aboutVideo.play();
+}
+else{
+aboutVideo.pause();
+}
+}
+aboutVideo.addEventListener("play",function(){
+videoContainer.classList.remove("paused");
+videoContainer.classList.add("playing");
+videoButtonIcon.textContent="Ⅱ";
+});
+aboutVideo.addEventListener("pause",function(){
+videoContainer.classList.remove("playing");
+videoContainer.classList.add("paused");
+videoButtonIcon.textContent="▶";
+});
+aboutVideo.addEventListener("ended",function(){
+videoContainer.classList.remove("playing");
+videoContainer.classList.add("paused");
+videoButtonIcon.textContent="▶";
+});
+window.onscroll=function(){
+var scrollTop=document.documentElement.scrollTop;
+var scrollHeight=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+var progress=0;
+if(scrollHeight>0){
+progress=(scrollTop/scrollHeight)*100;
+}
+document.getElementById("progress-bar").style.width=progress+"%";
+};
+</script>
+</body>
+</html>

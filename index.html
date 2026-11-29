@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My personal website</title>
+<meta charset="utf-8" />
+<meta name="description" content="my personal website about my life, family, friends and interests" />
+<meta name="keywords" content="personal website, family, friends, archive, favourites, gallery, quotes" />
+<meta name="author" content="Ammiera Irdina" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+<a name="top"></a>
+
+<div id="progress-container">
+<div id="progress-bar"></div>
+</div>
+
+<table width="100%" border="0" cellpadding="15" cellspacing="0" bgcolor="#BAD7B9">
+<tr>
+<td align="center"><a href="index.html" class="menulink">Home</a></td>
+<td align="center"><a href="aboutme.html" class="menulink">About Me</a></td>
+<td align="center"><a href="familyfriends.html" class="menulink">Family &amp; Friends</a></td>
+<td align="center"><a href="archive.html" class="menulink">Archive</a></td>
+<td align="center"><a href="favourites.html" class="menulink">Favourites</a></td>
+<td align="center"><a href="gallery.html" class="menulink">Gallery</a></td>
+<td align="center"><a href="quotes.html" class="menulink">Quotes</a></td>
+</tr>
+</table>
+
+<table width="800" border="0" align="center" cellpadding="20" cellspacing="0">
+<tr>
+<td align="center">
+
+<div class="welcome-heading">
+
+<img src="images/ladybug.png" alt="decoration" class="welcome-bug bug-one" />
+<img src="images/ladybug.png" alt="decoration" class="welcome-bug bug-two" />
+<img src="images/ladybug.png" alt="decoration" class="welcome-bug bug-three" />
+
+<h1>Welcome to My Berry Sweet Space</h1>
+
+<img src="images/ladybug.png" alt="decoration" class="welcome-bug bug-four" />
+<img src="images/ladybug.png" alt="decoration" class="welcome-bug bug-five" />
+
+</div>
+
+<img src="images/me.jpeg" alt="Me" width="250" style="border-radius: 50%; border: 5px solid #741213;" />
+
+<p><strong>Rule number one:</strong><br />
+If it's about me, @ me, so I can see it.</p>
+
+<p><strong>Rule number two:</strong><br />
+If you heard something that didn't come from me, then don't believe it.</p>
+
+<br />
+
+<a href="aboutme.html" style="background-color:#741213; color:#ffffff; padding:12px 25px; text-decoration:none; font-family:forum,sans-serif;">
+˗ˏˋ take a peek ˎˊ˗
+</a>
+
+</td>
+</tr>
+</table>
+
+<table width="100%" border="0" cellpadding="20" cellspacing="0" bgcolor="#BAD7B9">
+<tr>
+<td width="15%"></td>
+
+<td align="center" style="font-family:forum,sans-serif; color:#741213;">
+&copy; 2026 Ammiera Irdina. Berry Sweet
+</td>
+
+<td width="15%" align="right">
+<a href="#top">
+<img src="images/top.png" alt="Back to top" width="35" />
+</a>
+</td>
+</tr>
+</table>
+
+<script>
+window.onscroll = function(){
+var scrollTop = document.documentElement.scrollTop;
+var scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+var progress = 0;
+
+if(scrollHeight > 0){
+progress = (scrollTop / scrollHeight) * 100;
+}
+
+document.getElementById("progress-bar").style.width = progress + "%";
+};
+</script>
+
+</body>
+</html>

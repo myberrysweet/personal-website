@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quotes</title>
+<meta charset="utf-8" />
+<meta name="description" content="A collection of meaningful quotes and words." />
+<meta name="keywords" content="quotes, meaningful words, thoughts" />
+<meta name="author" content="Ammiera Irdina" />
+<link rel="stylesheet" href="css/style.css" />
+
+<style>
+@font-face{
+font-family:kayce;
+src:url("fonts/kayce.ttf") format("truetype");
+}
+
+.quotes-intro{
+text-align:center;
+padding:50px 20px 25px;
+position:relative;
+}
+
+.quotes-intro:after{
+content:"";
+position:absolute;
+background:url("images/buggy.png") no-repeat center;
+background-size:contain;
+width:65px;
+height:65px;
+top:35px;
+right:calc(50% - 230px);
+transform:rotate(15deg);
+pointer-events:none;
+}
+
+.quotes-intro:before{
+content:"";
+position:absolute;
+background:url("images/buggy.png") no-repeat center;
+background-size:contain;
+width:42px;
+height:42px;
+top:85px;
+left:calc(50% - 250px);
+transform:rotate(-20deg);
+pointer-events:none;
+}
+
+.quotes-intro h1{
+font-family:gullying,sans-serif;
+font-size:48px;
+color:#741213;
+margin:10px;
+}
+
+.quotes-intro p{
+font-family:forum,sans-serif;
+font-size:17px;
+color:#741213;
+}
+
+.quotes-note{
+text-align:center;
+font-family:forum,sans-serif;
+color:#741213;
+font-size:12px;
+letter-spacing:2px;
+margin:15px 0 35px;
+position:relative;
+}
+
+.quote-page{
+max-width:850px;
+margin:0 auto;
+padding:0 25px 45px;
+position:relative;
+}
+
+.quote-feature{
+position:relative;
+background:#f8f1e8;
+border:1px solid #d9b7a9;
+padding:38px 45px 32px;
+margin:0 auto 35px;
+max-width:650px;
+text-align:center;
+box-shadow:5px 6px 0 rgba(116,18,19,.12);
+}
+
+.quote-feature:before{
+content:"";
+position:absolute;
+inset:8px;
+border:1px dashed #c9958b;
+pointer-events:none;
+}
+
+.quote-feature:after{
+content:"";
+position:absolute;
+background:url("images/buggy.png") no-repeat center;
+background-size:contain;
+width:48px;
+height:48px;
+bottom:-19px;
+left:-22px;
+transform:rotate(-15deg);
+pointer-events:none;
+}
+
+.quote-mark{
+font-family:Georgia,serif;
+font-size:70px;
+line-height:.7;
+color:#a94c50;
+margin:0 0 12px;
+}
+
+.quote-feature blockquote{
+font-family:kayce,serif;
+font-size:29px;
+line-height:1.5;
+color:#741213;
+margin:0 auto 18px;
+max-width:560px;
+}
+
+.quote-author{
+font-family:forum,sans-serif;
+color:#8d4545;
+font-size:13px;
+letter-spacing:2px;
+text-transform:uppercase;
+}
+
+.quote-divider{
+width:55px;
+height:1px;
+background:#b77b72;
+margin:22px auto;
+}
+
+.quote-thought{
+font-family:forum,sans-serif;
+font-size:15px;
+line-height:1.8;
+color:#6d3b35;
+max-width:480px;
+margin:auto;
+}
+
+.quote-section-title{
+text-align:center;
+font-family:gullying,sans-serif;
+font-size:30px;
+color:#741213;
+margin:45px 0 25px;
+position:relative;
+}
+
+.quote-section-title:after{
+content:"";
+display:inline-block;
+background:url("images/buggy.png") no-repeat center;
+background-size:contain;
+width:30px;
+height:30px;
+margin-left:12px;
+vertical-align:middle;
+transform:rotate(15deg);
+}
+
+.quote-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:22px;
+}
+
+.quote-card{
+position:relative;
+min-height:210px;
+background:#f8f1e8;
+border:1px solid #d9b7a9;
+padding:27px 25px 23px;
+box-sizing:border-box;
+box-shadow:3px 4px 0 rgba(116,18,19,.1);
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+}
+
+.quote-card:before{
+content:"";
+position:absolute;
+left:12px;
+top:12px;
+bottom:12px;
+border-left:1px solid #d7aaa0;
+}
+
+.quote-card:after{
+content:"";
+position:absolute;
+top:12px;
+left:12px;
+width:22px;
+border-top:1px solid #d7aaa0;
+}
+
+.quote-card:nth-child(1){
+background-image:url("images/buggy.png");
+background-repeat:no-repeat;
+background-size:35px;
+background-position:right 13px bottom 12px;
+}
+
+.quote-card:nth-child(2){
+background-image:url("images/buggy.png");
+background-repeat:no-repeat;
+background-size:29px;
+background-position:right 14px top 13px;
+}
+
+.quote-card:nth-child(3){
+background-image:url("images/buggy.png");
+background-repeat:no-repeat;
+background-size:32px;
+background-position:right 13px bottom 12px;
+}
+
+.quote-card:nth-child(4){
+background-image:url("images/buggy.png");
+background-repeat:no-repeat;
+background-size:37px;
+background-position:right 13px top 13px;
+}
+
+.quote-card .quote-mark{
+font-size:43px;
+margin:0 0 8px;
+}
+
+.quote-card blockquote{
+font-family:kayce,serif;
+font-size:22px;
+line-height:1.45;
+color:#741213;
+margin:0 0 17px;
+}
+
+.quote-card .quote-author{
+font-size:11px;
+letter-spacing:1.5px;
+}
+
+.quote-card .quote-divider{
+margin:14px 0;
+width:35px;
+}
+
+.quote-card .quote-thought{
+font-size:13px;
+line-height:1.7;
+margin:0;
+}
+
+.quote-number{
+position:absolute;
+right:15px;
+top:13px;
+font-family:forum,sans-serif;
+font-size:10px;
+letter-spacing:1px;
+color:#b58a7e;
+}
+
+.quote-ending{
+text-align:center;
+font-family:forum,sans-serif;
+color:#741213;
+font-size:12px;
+letter-spacing:2px;
+margin:45px 0 35px;
+position:relative;
+}
+
+.quote-ending:before{
+content:"";
+display:inline-block;
+background:url("images/buggy.png") no-repeat center;
+background-size:contain;
+width:30px;
+height:30px;
+margin-right:15px;
+vertical-align:middle;
+transform:rotate(-15deg);
+}
+
+.quote-ending:after{
+content:"";
+display:inline-block;
+background:url("images/buggy.png") no-repeat center;
+background-size:contain;
+width:30px;
+height:30px;
+margin-left:15px;
+vertical-align:middle;
+transform:rotate(15deg);
+}
+
+@media(max-width:600px){
+.quotes-intro h1{
+font-size:36px;
+}
+
+.quotes-intro:after{
+width:45px;
+height:45px;
+right:8px;
+top:15px;
+}
+
+.quotes-intro:before{
+width:32px;
+height:32px;
+left:8px;
+top:75px;
+}
+
+.quote-page{
+padding-left:18px;
+padding-right:18px;
+}
+
+.quote-feature{
+padding:32px 25px 27px;
+}
+
+.quote-feature:after{
+width:38px;
+height:38px;
+left:-10px;
+}
+
+.quote-feature blockquote{
+font-size:24px;
+}
+
+.quote-grid{
+grid-template-columns:1fr;
+gap:18px;
+}
+
+.quote-card{
+min-height:190px;
+}
+
+.quote-section-title:after{
+width:23px;
+height:23px;
+}
+
+.quote-ending:before,
+.quote-ending:after{
+width:22px;
+height:22px;
+margin-left:6px;
+margin-right:6px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<a name="top"></a>
+
+<div id="progress-container">
+<div id="progress-bar"></div>
+</div>
+
+<table width="100%" border="0" cellpadding="15" cellspacing="0" bgcolor="#BAD7B9">
+<tr>
+<td align="center"><a href="index.html" class="menulink">Home</a></td>
+<td align="center"><a href="aboutme.html" class="menulink">About Me</a></td>
+<td align="center"><a href="familyfriends.html" class="menulink">Family &amp; Friends</a></td>
+<td align="center"><a href="archive.html" class="menulink">Archive</a></td>
+<td align="center"><a href="favourites.html" class="menulink">Favourites</a></td>
+<td align="center"><a href="gallery.html" class="menulink">Gallery</a></td>
+<td align="center"><a href="quotes.html" class="menulink">Quotes</a></td>
+</tr>
+</table>
+
+<div class="quotes-intro">
+<h1>Words to Keep</h1>
+<p>Some words stay with us long after we read them.</p>
+</div>
+
+<p class="quotes-note">A LITTLE COLLECTION OF WORDS THAT MEAN SOMETHING TO ME</p>
+
+<div class="quote-page">
+
+<div class="quote-feature">
+<div class="quote-mark">“</div>
+<blockquote>“I wanted to be physically erased and start over again. I didn't want to be here. I didn't want to be there. I guess I wanted to be nowhere, I wanted to listen to my brain talk inside of nothingness. I wanted to be untouchable and have no need.”</blockquote>
+<div class="quote-author">— David Wojnarowicz, Close to the Knives: A Memoir of Disintegration</div>
+<div class="quote-divider"></div>
+<p class="quote-thought">Some words describe feelings that are difficult to put into our own words.</p>
+</div>
+
+<h2 class="quote-section-title">A Few More Words</h2>
+
+<div class="quote-grid">
+
+<div class="quote-card">
+<span class="quote-number">02</span>
+<div>
+<div class="quote-mark">“</div>
+<blockquote>“I have spent all my life resisting the desire to end it.”</blockquote>
+<div class="quote-author">— Franz Kafka, Letters to Milena</div>
+</div>
+<div>
+<div class="quote-divider"></div>
+<p class="quote-thought">Some struggles are difficult to explain, even when they have been carried for a long time.</p>
+</div>
+</div>
+
+<div class="quote-card">
+<span class="quote-number">03</span>
+<div>
+<div class="quote-mark">“</div>
+<blockquote>“The bravest thing I ever did was continuing my life when I wanted to die.”</blockquote>
+<div class="quote-author">— Juliette Lewis</div>
+</div>
+<div>
+<div class="quote-divider"></div>
+<p class="quote-thought">Sometimes courage is found in continuing through days that feel difficult.</p>
+</div>
+</div>
+
+<div class="quote-card">
+<span class="quote-number">04</span>
+<div>
+<div class="quote-mark">“</div>
+<blockquote>I watched life and wanted to be a part of it but found it painfully difficult.</blockquote>
+<div class="quote-author">— Anaïs Nin, The Diary of Anaïs Nin, Vol. 6: 1955–1966</div>
+</div>
+<div>
+<div class="quote-divider"></div>
+<p class="quote-thought">Wanting to belong and finding it difficult to reach that feeling can coexist.</p>
+</div>
+</div>
+
+<div class="quote-card">
+<span class="quote-number">05</span>
+<div>
+<div class="quote-mark">“</div>
+<blockquote>“It is the time you have wasted for your rose that makes your rose so important.”</blockquote>
+<div class="quote-author">— Antoine de Saint-Exupéry, The Little Prince</div>
+</div>
+<div>
+<div class="quote-divider"></div>
+<p class="quote-thought">The time and care we give to something are what make it meaningful to us.</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="quote-ending">SOME WORDS ARE MEANT TO STAY</div>
+
+<table width="100%" border="0" cellpadding="15" cellspacing="0" bgcolor="#BAD7B9">
+<tr>
+<td width="15%" align="left">
+<a href="gallery.html">
+<img src="images/leftbutton.png" alt="Previous page" width="35" />
+</a>
+</td>
+<td align="center" style="font-family:forum,sans-serif; color:#741213;">
+&copy; 2026 Ammiera Irdina. Berry Sweet
+</td>
+<td width="15%" align="right">
+<a href="#top">
+<img src="images/top.png" alt="Back to top" width="35" />
+</a>
+</td>
+</tr>
+</table>
+
+<script>
+window.onscroll=function(){
+var scrollTop=document.documentElement.scrollTop;
+var scrollHeight=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+var progress=0;
+
+if(scrollHeight>0){
+progress=(scrollTop/scrollHeight)*100;
+}
+
+var bar=document.getElementById("progress-bar");
+
+if(bar){
+bar.style.width=progress+"%";
+}
+};
+</script>
+
+</body>
+</html>

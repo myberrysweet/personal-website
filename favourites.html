@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Favourites</title>
+<meta charset="utf-8" />
+<meta name="description" content="A collection of my favourite music, flowers, fruits, animals and paintings." />
+<meta name="keywords" content="favourites, music, flowers, fruits, animals, painting" />
+<meta name="author" content="Ammiera Irdina" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+@font-face{
+font-family:sanangel;
+src:url("fonts/sanangel.otf") format("opentype");
+}
+*{
+box-sizing:border-box;
+}
+.fav-intro{
+text-align:center;
+padding:50px 20px 35px;
+}
+.fav-intro h1{
+font-family:gullying,sans-serif;
+font-size:48px;
+margin:10px;
+}
+.fav-intro p{
+font-family:forum,sans-serif;
+font-size:17px;
+}
+.fav-navigation{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+padding:15px;
+margin:0 auto 35px;
+}
+.fav-navigation a{
+text-decoration:none;
+color:#741213;
+background:#BAD7B9;
+padding:9px 20px;
+border-radius:25px;
+font-family:forum,sans-serif;
+transition:0.3s;
+}
+.fav-navigation a:hover{
+background:#741213;
+color:white;
+}
+.fav-section{
+width:88%;
+max-width:1150px;
+margin:0 auto;
+padding:45px 0 65px;
+}
+.section-heading{
+text-align:center;
+margin-bottom:35px;
+}
+.section-heading h2{
+font-family:gullying,sans-serif;
+font-size:38px;
+margin:0 0 8px;
+}
+.section-heading p{
+font-family:forum,sans-serif;
+font-size:16px;
+margin:0 0 12px;
+}
+.flower-display{
+display:flex;
+justify-content:center;
+}
+.flower-card{
+width:100%;
+max-width:650px;
+text-align:center;
+}
+.flower-image{
+height:380px;
+overflow:hidden;
+border-radius:10px;
+background:#BAD7B9;
+border:4px solid #BAD7B9;
+box-shadow:4px 7px 15px rgba(0,0,0,0.15);
+}
+.flower-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.5s;
+}
+.flower-image:hover img{
+transform:scale(1.04);
+}
+.fruit-display{
+display:flex;
+justify-content:center;
+align-items:center;
+width:100%;
+margin:auto;
+}
+.fruit-card{
+width:100%;
+max-width:650px;
+text-align:center;
+}
+.fruit-image{
+height:380px;
+overflow:hidden;
+border-radius:10px;
+background:#BAD7B9;
+box-shadow:4px 7px 15px rgba(0,0,0,0.15);
+}
+.fruit-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+border:0;
+outline:0;
+box-shadow:none;
+transition:none;
+}
+.fruit-card:hover img{
+transform:none !important;
+}
+.animal-display{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+.animal-card{
+text-align:center;
+font-family:forum,sans-serif;
+}
+.animal-image{
+height:230px;
+overflow:hidden;
+border-radius:10px;
+background:#F3EBDD;
+border:4px solid #BAD7B9;
+}
+.animal-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.4s;
+}
+.animal-card:hover img{
+transform:scale(1.08);
+}
+.animal-card h3{
+font-size:19px;
+margin:12px 0 0;
+}
+.painting-display{
+display:flex;
+justify-content:center;
+}
+.painting-card{
+width:100%;
+max-width:700px;
+background:transparent !important;
+padding:0;
+border:0 !important;
+border-radius:0;
+box-shadow:none !important;
+text-align:center;
+}
+.painting-image{
+width:100%;
+height:auto;
+overflow:hidden;
+border-radius:10px;
+background:transparent !important;
+border:0 !important;
+box-shadow:none !important;
+}
+.painting-image img{
+width:100%;
+height:auto;
+max-width:480px;
+object-fit:contain;
+display:block;
+margin:0 auto;
+border:0 !important;
+outline:0 !important;
+border-radius:10px;
+box-shadow:none !important;
+}
+.painting-card h3{
+font-family:gullying,sans-serif;
+font-size:29px;
+margin:20px 0 5px;
+}
+.painting-card .painting-artist{
+font-family:forum,sans-serif;
+font-size:16px;
+margin:0 0 15px;
+}
+.painting-card .painting-description{
+font-family:forum,sans-serif;
+font-size:15px;
+line-height:1.8;
+margin:0;
+}
+.music-section{
+width:100%;
+max-width:none;
+background:transparent !important;
+background-color:transparent !important;
+background-image:none !important;
+padding:45px max(6%,20px) 55px;
+}
+.music-display{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:16px;
+max-width:1100px;
+margin:auto;
+}
+.music-card{
+display:flex;
+align-items:center;
+gap:18px;
+padding:12px 18px;
+background:rgba(243,235,221,0.75);
+border-radius:10px;
+font-family:forum,sans-serif;
+min-width:0;
+transition:0.3s;
+}
+.music-card:hover{
+transform:translateY(-4px);
+background:rgba(243,235,221,0.95);
+}
+.cd{
+width:88px;
+height:88px;
+min-width:88px;
+border-radius:50%;
+position:relative;
+cursor:pointer;
+overflow:hidden;
+box-shadow:3px 4px 9px rgba(0,0,0,0.25);
+background:#333;
+animation:cdSpin 7s linear infinite;
+}
+.cd img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:50%;
+}
+.cd:after{
+content:"";
+position:absolute;
+width:19px;
+height:19px;
+border-radius:50%;
+background:#F3EBDD;
+border:2px solid rgba(0,0,0,0.3);
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+box-shadow:inset 0 0 3px rgba(0,0,0,0.25);
+}
+.music-card:nth-child(1) .cd{animation-duration:6s;}
+.music-card:nth-child(2) .cd{animation-duration:9s;animation-direction:reverse;}
+.music-card:nth-child(3) .cd{animation-duration:7s;}
+.music-card:nth-child(4) .cd{animation-duration:11s;animation-direction:reverse;}
+.music-card:nth-child(5) .cd{animation-duration:8s;}
+.music-card:nth-child(6) .cd{animation-duration:10s;animation-direction:reverse;}
+.music-card:nth-child(7) .cd{animation-duration:5s;}
+.music-card:nth-child(8) .cd{animation-duration:12s;animation-direction:reverse;}
+@keyframes cdSpin{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+.music-info{
+flex:1;
+min-width:0;
+}
+.music-info h3{
+font-size:17px;
+margin:0 0 5px;
+overflow-wrap:anywhere;
+}
+.music-info p{
+font-size:14px;
+margin:0;
+}
+#lyricsOverlay{
+display:none !important;
+position:fixed !important;
+inset:0 !important;
+background:transparent !important;
+z-index:99999 !important;
+justify-content:center !important;
+align-items:center !important;
+padding:20px !important;
+}
+#lyricsOverlay.show{
+display:flex !important;
+}
+#lyricsOverlay .lyrics-box{
+display:block !important;
+box-sizing:border-box !important;
+width:min(750px,calc(100vw - 40px)) !important;
+min-width:280px !important;
+min-height:180px !important;
+max-height:85vh !important;
+overflow-y:auto !important;
+background:rgba(243,235,221,0.68) !important;
+backdrop-filter:blur(7px) !important;
+-webkit-backdrop-filter:blur(7px) !important;
+border:3px solid #741213 !important;
+border-radius:20px !important;
+padding:45px 35px !important;
+position:relative !important;
+text-align:center !important;
+box-shadow:0 8px 30px rgba(0,0,0,0.25) !important;
+}
+#lyricsOverlay .lyrics-close{
+position:absolute !important;
+top:12px !important;
+right:17px !important;
+width:35px !important;
+height:35px !important;
+border:none !important;
+border-radius:50% !important;
+background:transparent !important;
+color:#741213 !important;
+font-family:Arial,sans-serif !important;
+font-size:27px !important;
+font-weight:normal !important;
+cursor:pointer !important;
+display:flex !important;
+align-items:center !important;
+justify-content:center !important;
+transition:0.3s !important;
+}
+#lyricsOverlay .lyrics-close:hover{
+background:#741213 !important;
+color:white !important;
+transform:rotate(90deg) !important;
+}
+#lyricsOverlay .lyrics-text{
+display:block !important;
+font-family:"sanangel",sans-serif !important;
+font-weight:normal !important;
+font-size:25px !important;
+line-height:2 !important;
+font-style:italic !important;
+color:#741213 !important;
+padding:15px 10px !important;
+white-space:pre-line !important;
+overflow-wrap:anywhere !important;
+text-align:center !important;
+animation:lyricsSway 5s ease-in-out infinite;
+}
+@keyframes lyricsSway{
+0%{transform:translateX(0) translateY(0) rotate(0deg);}
+25%{transform:translateX(4px) translateY(-3px) rotate(0.3deg);}
+50%{transform:translateX(0) translateY(0) rotate(0deg);}
+75%{transform:translateX(-4px) translateY(3px) rotate(-0.3deg);}
+100%{transform:translateX(0) translateY(0) rotate(0deg);}
+}
+@media(max-width:850px){
+.music-display{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.music-card{
+gap:12px;
+padding:10px;
+}
+.cd{
+width:70px;
+height:70px;
+min-width:70px;
+}
+.cd:after{
+width:16px;
+height:16px;
+}
+.music-info h3{
+font-size:15px;
+}
+.animal-display{
+grid-template-columns:repeat(2,1fr);
+}
+.flower-image,.fruit-image{
+height:320px;
+}
+}
+@media(max-width:600px){
+.fav-intro h1{
+font-size:36px;
+}
+.fav-section{
+width:92%;
+}
+.section-heading h2{
+font-size:32px;
+}
+.music-section{
+padding-left:15px;
+padding-right:15px;
+}
+.music-display{
+grid-template-columns:1fr;
+}
+.music-card{
+gap:15px;
+padding:10px;
+}
+.cd{
+width:70px;
+height:70px;
+min-width:70px;
+}
+.music-info h3{
+font-size:16px;
+}
+.flower-image,.fruit-image{
+height:250px;
+}
+.animal-display{
+gap:12px;
+}
+.animal-image{
+height:145px;
+}
+.painting-image{
+height:auto;
+}
+.painting-card{
+padding:0;
+}
+#lyricsOverlay .lyrics-box{
+min-width:0 !important;
+width:100% !important;
+padding:45px 18px 25px !important;
+}
+#lyricsOverlay .lyrics-text{
+font-size:19px !important;
+}
+}
+
+.cd-instruction{
+font-family:Arial,sans-serif !important;
+font-size:12px !important;
+font-weight:normal !important;
+letter-spacing:1px !important;
+}
+
+</style>
+</head>
+<body>
+<a name="top"></a>
+<div id="progress-container">
+<div id="progress-bar"></div>
+</div>
+
+<table width="100%" border="0" cellpadding="15" cellspacing="0" bgcolor="#BAD7B9">
+<tr>
+<td align="center"><a href="index.html" class="menulink">Home</a></td>
+<td align="center"><a href="aboutme.html" class="menulink">About Me</a></td>
+<td align="center"><a href="familyfriends.html" class="menulink">Family &amp; Friends</a></td>
+<td align="center"><a href="archive.html" class="menulink">Archive</a></td>
+<td align="center"><a href="favourites.html" class="menulink">Favourites</a></td>
+<td align="center"><a href="gallery.html" class="menulink">Gallery</a></td>
+<td align="center"><a href="quotes.html" class="menulink">Quotes</a></td>
+</tr>
+</table>
+
+<div class="fav-intro">
+<h1>Personal favourites</h1>
+<p>The beauty you see in anything is a reflection of the beauty in you.</p>
+</div>
+
+<nav class="fav-navigation">
+<a href="#flowers">Flower</a>
+<a href="#fruit">Fruit</a>
+<a href="#animals">Animals</a>
+<a href="#painting">Painting</a>
+<a href="#music">Music</a>
+</nav>
+
+<section class="fav-section" id="flowers">
+<div class="section-heading">
+<h2>Flower</h2>
+<p>A little beauty in one bloom.</p>
+</div>
+<div class="flower-display">
+<div class="flower-card">
+<div class="flower-image">
+<img src="images/rose.jpg" alt="Rose">
+</div>
+</div>
+</div>
+</section>
+
+<section class="fav-section" id="fruit">
+<div class="section-heading">
+<h2>Fruit</h2>
+<p>Berry sweet strawberry.</p>
+</div>
+<div class="fruit-display">
+<div class="fruit-card">
+<div class="fruit-image">
+<img src="images/strawberry.jpg" alt="Strawberry">
+</div>
+</div>
+</div>
+</section>
+
+<section class="fav-section" id="animals">
+<div class="section-heading">
+<h2>Animals</h2>
+<p>Some adorable creatures.</p>
+</div>
+<div class="animal-display">
+<div class="animal-card">
+<div class="animal-image"><img src="images/cat.jpeg" alt="Cat"></div>
+<h3>Cat</h3>
+</div>
+<div class="animal-card">
+<div class="animal-image"><img src="images/bug.jpg" alt="Bug"></div>
+<h3>Lady bug</h3>
+</div>
+<div class="animal-card">
+<div class="animal-image"><img src="images/jellyfish.jpg" alt="Jellyfish"></div>
+<h3>Jellyfish</h3>
+</div>
+<div class="animal-card">
+<div class="animal-image"><img src="images/bunny.jpg" alt="Bunny"></div>
+<h3>Bunny</h3>
+</div>
+</div>
+</section>
+
+<section class="fav-section" id="painting">
+<div class="section-heading">
+<h2>Painting</h2>
+<p>A work of art I admire.</p>
+</div>
+<div class="painting-display">
+<div class="painting-card">
+<div class="painting-image">
+<img src="images/kiss.jpeg" alt="The Kiss by Gustav Klimt">
+</div>
+<h3>The Kiss</h3>
+<p class="painting-artist">Painting by Gustav Klimt</p>
+<p class="painting-description">The Kiss (Der Kuss) is the defining work of Gustav Klimt’s Golden Phase and the centrepiece of the Belvedere in Vienna. Painted in 1907–08 in oil with applied gold and silver leaf, it shows a couple locked in an embrace, their bodies merging into a single shimmering form.</p>
+</div>
+</div>
+</section>
+
+<section class="fav-section music-section" id="music">
+<div class="section-heading">
+<h2>Musics</h2>
+<p>My music will tell you a lot more about me than I ever will.</p>
+<p class="cd-instruction">Click a CD to play the song and read my favourite lyrics.</p>
+</div>
+<div class="music-display" id="music-display"></div>
+</section>
+
+<div class="lyrics-overlay" id="lyricsOverlay">
+<div class="lyrics-box">
+<button type="button" class="lyrics-close" id="lyricsClose" aria-label="Close lyrics">&times;</button>
+<div class="lyrics-text" id="lyricsText"></div>
+</div>
+</div>
+
+<table width="100%" border="0" cellpadding="15" cellspacing="0" bgcolor="#BAD7B9">
+<tr>
+<td width="15%" align="left">
+<a href="archive.html">
+<img src="images/leftbutton.png" alt="Previous page" width="35" />
+</a>
+</td>
+<td align="center">
+<a href="#top">
+<img src="images/topbutton.png" alt="Back to top" width="120" />
+</a>
+</td>
+<td width="15%" align="right">
+<a href="gallery.html">
+<img src="images/rightbutton.png" alt="Next page" width="35" />
+</a>
+</td>
+</tr>
+</table>
+
+<audio id="songAudio"></audio>
+
+<script>
+var songs=[
+{title:"Abbey",artist:"Mitski",cover:"images/abbey.jpeg",file:"music/abbey.mp3",lyrics:`I am something
+I have been something
+I was born something`},
+{title:"Angel with a Shotgun",artist:"The Cab",cover:"images/shot.jpg",file:"music/angel.mp3",lyrics:`They say before you start a war
+You better know what you're fighting for
+Well, baby, you are all that I adore
+If love is what you need, a soldier I will be`},
+{title:"Anthems for a Seventeen Year-Old Girl",artist:"Broken Social Scene",cover:"images/seven.jpeg",file:"music/seven.mp3",lyrics:`Used to be one of the wretched ones and I liked you for that
+Now you're all gone, got your make-up on and you're not coming back
+Can't you come back?
+
+Park that car, drop that phone, sleep on the floor, dream about me
+
+Used to be one of the rotten ones and I liked you for that
+Now you're all gone, got your make-up on and you're not coming back`},
+{title:"Bags",artist:"Clairo",cover:"images/bags.jpeg",file:"music/bags.mp3",lyrics:`Can you see me? I'm waiting for the right time
+I can't read you, but if you want, the pleasure's all mine
+Can you see me using everything to hold back?
+I guess this could be worse
+Walkin' out the door with your bags`},
+{title:"Bigmouth Strikes Again",artist:"The Smiths",cover:"images/mouth.jpeg",file:"music/mouth.mp3",lyrics:`Sweetness, I was only joking when I said
+I'd like to smash every tooth in your head
+Oh sweetness
+Sweetness, I was only joking when I said
+By rights you should be bludgeoned in your bed`},
+{title:"Class of 2013",artist:"Mitski",cover:"images/2013.png",file:"music/2013.mp3",lyrics:`Mom, I'm tired
+Can I sleep in your house tonight?
+Mom, is it alright
+If I stay for a year or two?
+Mom, I'll be quiet
+It would be just to sleep at night
+And I'll leave once I figure out
+How to pay for my own life too
+Mom, would you wash my back?
+This once, and then we can forget
+And I'll leave what I'm chasing
+For the other girls to pursue
+Mom, am I still young?
+Can I dream for a few months more?`},
+{title:"Cats",artist:"Mitski",cover:"images/cats.jpeg",file:"music/cats.mp3",lyrics:`So I've been trying to stop trying
+To be like someone you'd still like
+Maybe if I could, you already would
+'Cause I still love you, so I won't leave you
+Guess it's up to you if you choose to go`},
+{title:"Colors",artist:"Halsey",cover:"images/colors.jpeg",file:"music/colors.mp3",lyrics:`Everything is blue
+His pills, his hands, his jeans
+And now I'm covered in the colors
+Pulled apart at the seams
+And it's blue
+
+Everything is grey
+His hair, his smoke, his dreams
+And now he's so devoid of color
+He don't know what it means
+And he's blue`},
+{title:"Die Your Daughter",artist:"Susannah Joffe",cover:"images/die.jpeg",file:"music/die.mp3",lyrics:`Getting old that looks good on you, but god
+someone make it stop.
+Nature will run its course and I’m left to pawn you off.
+
+I will die your daughter.`},
+{title:"First Love / Late Spring",artist:"Mitski",cover:"images/firstlove.jpeg",file:"music/spring.mp3",lyrics:`And I was so young
+When I behaved
+Twenty five
+
+Yet now I find
+I've grown into
+A tall child`},
+{title:"Forever",artist:"Alex G",cover:"images/forever.jpeg",file:"music/forever.mp3",lyrics:`You look so out of it
+Pull it together
+We could love you
+Forever and ever`},
+{title:"Get a grip",artist:"ALINA",cover:"images/grip.jpeg",file:"music/grip.mp3",lyrics:`Can’t you see I’m trying desperately
+For you to stay a memory
+Here you come crawling back to me
+
+Get a grip
+Don’t hear from you for months
+Then hit me with a how you’ve been
+I’ve been moving on
+So, get a grip
+I’m not holding on to memories
+You won’t let slip`},
+{title:"Harvey",artist:"Alex G",cover:"images/harvey.jpeg",file:"music/harvey.mp3",lyrics:`I'll chase Harvey through the door in the wall
+He says, "Never catch me, never miss me at all"`},
+{title:"Hoodie",artist:"Hey Violet",cover:"images/hoodie.jpeg",file:"music/hoodie.mp3",lyrics:`If you want it back
+I'm here waiting
+Come take it back
+I'm still rocking your hoodie
+And chewing on the strings
+It makes me think about you
+So I wear it when I sleep
+I kept the broken zipper
+And cigarette burns
+Still rocking your hoodie
+Baby, even though it hurts`},
+{title:"I’ll Believe in Anything",artist:"Wolf Parade",cover:"images/wolf.jpeg",file:"music/wolf.mp3",lyrics:`And I could take another hit for you
+And I could take away your trips from you
+And I could take away the salt from your eyes
+And take away what's been assaulting you
+And I could give you my apologies
+By handing over the olive trees
+And I could take away the shaking knees
+And I could give you all the olive trees
+Oh look at the trees and look at my face
+And look at a place far away from here`},
+{title:"I Need Your Love",artist:"Calvin Harris ft. Ellie Goulding",cover:"images/need.jpeg",file:"music/need.mp3",lyrics:`I take a deep breath every time I pass your door
+I know you're there, but I can't see you anymore
+And that's the reason you're in the dark
+I've been a stranger ever since we fell apart`},
+{title:"I Wouldn't Mind",artist:"He Is We",cover:"images/heiswe.jpeg",file:"music/heiswe.mp3",lyrics:`Forever is a long time
+But I wouldn't mind spending it by your side`},
+{title:"In My Room",artist:"Julia Wolf",cover:"images/julia.jpeg",file:"music/julia.mp3",lyrics:`I'd slit my own throat just to see if you'd mourn me`},
+{title:"Last Words of a Shooting Star",artist:"Mitski",cover:"images/star.jpeg",file:"music/star.mp3",lyrics:`I always wanted to die clean and pretty
+But I'd be too busy on working days
+So I am relieved that the turbulence wasn't forecasted
+I couldn't have changed anyways`},
+{title:"Let Her Go",artist:"Passenger",cover:"images/lether.jpeg",file:"music/lether.mp3",lyrics:`Well you only need the light when it's burning low
+Only miss the sun when it starts to snow
+Only know you love her when you let her go`},
+{title:"love.",artist:"Wave to earth",cover:"images/wave.jpeg",file:"music/wave.mp3",lyrics:`사랑으로
+사랑으로
+
+나의 작은 마음도
+그 안에 작은 파도처럼
+부서지고 밀려와선
+네게 녹아내리고
+그제서야 보이는 나의 영원
+
+(With love
+With love
+
+My small heart
+Like the small wave within it
+It breaks down and surges close
+And disappears into you
+Only then can my forever be seen)`},
+{title:"Maps",artist:"Yeah Yeah Yeahs",cover:"images/maps.jpeg",file:"music/maps.mp3",lyrics:`Wait, they don't love you like I love you`},
+{title:"My Alcoholic Friends",artist:"The Dresden Dolls",cover:"images/alcohol.jpeg",file:"music/alcohol.mp3",lyrics:`Should I choose a noble occupation?
+If I did I'd only show up late and sick
+And they would stare at me with hatred
+Plus my only natural talent's wasted on my alcoholic friends`},
+{title:"My Body’s Made of Crushed Little Stars",artist:"Mitski",cover:"images/body.jpeg",file:"music/body.mp3",lyrics:`My body's made of crushed little stars
+I don't know how I'm gonna pay rent
+I should tell them that I'm not afraid to die
+I work better under a deadline`},
+{title:"New",artist:"Daya",cover:"images/daya.jpeg",file:"music/daya.mp3",lyrics:`I’m missing you
+I’m missing you
+What the hell did I do - did I do?
+Messing with someone new
+Thinking I wanted to
+Turns out I don’t want new -
+I want you`},
+{title:"Nope your too late i already died",artist:"Wifiskeleton and i wanna be a jack-o-lantern",cover:"images/late.jpeg",file:"music/late.mp3",lyrics:`I'm not tryna ruin your fun
+You're just a little bit late, I guess you're already done
+There's this feeling I can't shake 'cause I'm too dumb
+I'm never doing the right thing, so I'm so stuck
+If you see me in America, I might say, "Hi"
+But if you meet me out in Europe, I'm a talkative guy`},
+{title:"Paul",artist:"Big Thief",cover:"images/paul.jpeg",file:"music/paul.mp3",lyrics:`I'll be your morning-bright good-night shadow machine
+I'll be your record player, baby, if you know what I mean
+I'll be a real tough cookie with the whiskey breath
+I'll be a killer and a thriller and the 'cause of our death`},
+{title:"Please, Please, Please, Let Me Get What I Want",artist:"The Smiths",cover:"images/please.jpeg",file:"music/please.mp3",lyrics:`So please, please, please
+Let me, let me, let me
+Let me get what I want
+This time`},
+{title:"Strangers",artist:"Ethel Cain",cover:"images/strangers.jpeg",file:"music/strangers.m4a",lyrics:`i tried to be good
+am i no good
+am i no good
+with my memory restricted to a polaroid in evidence
+i just wanted to be yours
+can i be yours
+can i be yours
+just tell me i’m yours
+if i’m turning in your stomach and i’m making you feel sick`},
+{title:"Sun Bleached Flies",artist:"Ethel Cain",cover:"images/sun.jpeg",file:"music/sun.mp3",lyrics:`If it's meant to be then it will be
+So I met him there and told him I believe
+Singing if it's meant to be then it'll be
+I forgive it all as it comes back to me`},
+{title:"The Only Exception",artist:"Paramore",cover:"images/paramore.jpeg",file:"music/paramore.mp3",lyrics:`I've got a tight grip on reality
+But I can't let go of what's in front of me here
+I know you're leaving in the morning when you wake up
+Leave me with some kind of proof it's not a dream`},
+{title:"This World to You (君に世界, kimi ni sekai)",artist:"Artist not specified",cover:"images/eve.png",file:"music/eve.mp3",lyrics:`君に世界は青く見えたかい
+君に世界は赤く見えたかい
+君の世界に色はあったかい
+君の世界に僕は在ったかい
+
+(Did this world seem blue to you?
+Did this world seem red to you?
+Was there color in this world for you?
+Was I in your world for you?)`},
+{title:"Thoughtcrime",artist:"Yorushika",cover:"images/yoru.jpeg",file:"music/yoru.mp3",lyrics:`他人に優しいあんたにこの孤独がわかる
+ものか
+死にたくないが生きられない、だから詩を書いている
+罵倒も失望も嫌悪も僕への興味だと思うから
+他人を傷付ける詩を書いてる
+こんな中身のない詩を書いてる
+
+(You, who are so kind to others, could never understand this loneliness of mine.
+I don't want to die, but I can't go on living; that's why I write songs.
+I think disparagement, disappoinment, and disgust have all their eyes on me.
+That's why I write song that hurt people.
+That's why I write vapid songs such as this.)`},
+{title:"Total Eclipse of the Heart",artist:"Bonnie Tyler",cover:"images/turn.jpeg",file:"music/turn.mp3",lyrics:`Every now and then
+I fall apart
+
+And I need you now tonight
+And I need you more than ever
+And if you only hold me tight
+We'll be holding on forever
+And we'll only be making it right
+'Cause we'll never be wrong`},
+{title:"Treehouse",artist:"Alex G and Emily Yacina",cover:"images/tree.jpeg",file:"music/tree.mp3",lyrics:`"Do not enter" is written on the doorway
+Why can't everyone just go away?
+Except you, you can stay`},
+{title:"Turbulence",artist:"ATEEZ",cover:"images/ateez.jpeg",file:"music/turbulence.mp3",lyrics:`이 끝에 우린 어디로 어떤 모습으로
+무엇이 돼야만 하나
+단지 난 겨우 나이기도 벅찬 나인데
+
+(At the end of this road, where should we be?
+What should we become, in what form?
+I'm already overwhelmed
+To be myself barely)`},
+{title:"Twin Size Mattress",artist:"The Front Bottoms",cover:"images/twin.jpeg",file:"music/twin.mp3",lyrics:`This is for the snakes and the people they bite
+For the friends I've made for the sleepless nights
+For the warning signs I've completely ignored
+There's an amount to take, reasons to take more
+It's no big surprise you turned out this way
+When they close their eyes and prayed you would change
+And they cut your hair, and sent you away
+You stopped by my house the night you escaped
+With tears in my eyes, I begged you to stay
+You said, hey man, I love you but no fucking way`},
+{title:"Vampire Empire",artist:"Big Thief",cover:"images/vam.jpeg",file:"music/vam.mp3",lyrics:`You give me chills, I've had it with the drills
+I'm nothing, you are nothing, we are nothing with the pills
+I'm empty 'til she fills, alive until she kills`},
+{title:"Violent",artist:"Carolesdaughter",cover:"images/violent.jpeg",file:"music/violent.mp3",lyrics:`Petals off of flowers, did you ever really love me?
+Now my nose is filled with powder
+And I think that she's still lovely, oh no
+She knows I'm a wreck`},
+{title:"We Hug Now",artist:"Sydney Rose",cover:"images/hug.jpeg",file:"music/hug.mp3",lyrics:`I have a feeling you got everything you wanted
+and you’re not wasting time stuck here like me
+you’re just thinkin’ it’s a small thing that happened
+the world ended when it happened to me`},
+{title:"WHEN I GO",artist:"BIG Naughty and PRYVT",cover:"images/pryvt.jpeg",file:"music/pryvt.mp3",lyrics:`I don't mind
+Even if you can't remember of your own eyes
+You're why, my life
+Is alright
+I don't mind
+Even if you can't remember with your own eyes
+I'm right by your side
+Your whole life`},
+{title:"welcome and goodbye",artist:"Dream, Ivory",cover:"images/goodbye.jpg",file:"music/goodbye.mp3",lyrics:`For how it seemed
+I should've stayed and let you be
+Run into my heart so carelessly
+That's the reason I'm afraid
+You're the thoughts that can't be tamed
+And I'm trying to be sane`},
+{title:"Without Me",artist:"Halsey",cover:"images/without.jpeg",file:"music/without.mp3",lyrics:`Tell me how's it feel sittin' up there?
+Feeling so high but too far away to hold me
+You know I'm the one who put you up there
+Name in the sky
+Does it ever get lonely?`},
+{title:"Wish",artist:"Diplo and Trippie Redd",cover:"images/wish.jpeg",file:"music/wish.mp3",lyrics:`baby, what you wishin' for?
+Maybe you should wish it more
+Maybe the world is yours
+Maybe when it rains, it pours
+I don't know how to wish any more`},
+{title:"YKWIM?",artist:"Yot Club",cover:"images/ykwim.jpeg",file:"music/ykwim.mp3",lyrics:`It's not like you've ever tried to stay
+Sometimes it seems like I'm in your way`},
+{title:"天ノ弱 (Ama no Jaku)",artist:"164 ft. GUMI",cover:"images/ama.png",file:"music/gumi.mp3",lyrics:`進む君と止まった僕の
+縮まらない隙を何で埋めよう？
+まだ素直に言葉に出来ない僕は
+天性の弱虫さ
+
+(You're going ahead and I stopped going
+How can I fill the gap between you and me that cannot be shrunk?
+As I can't still put that into words honestly
+I'm a born coward)`},
+{title:"わすれんぼう (Forgetful Girl)",artist:"Takeaki Wada",cover:"images/take.jpeg",file:"music/take.mp3",lyrics:`また今日も、また今日も思い出は
+風船が割れるように消えてゆく。
+泣かないで、泣かないで。何もさあ
+死んでしまう 消えてしまう
+わけじゃない。
+
+(Again and again my memory of today,
+will disappear like the air in a balloon that's burst.
+Please don’t cry, don’t cry. Cause you know,
+not everything dies, not everything disappears...
+Okay?)`},
+{title:"わたしのアール (R)",artist:"Takeaki Wada",cover:"images/myr.jpeg",file:"music/myr.mp3",lyrics:`「ねぇ、やめてよ」
+"Hey, just don't do it"`},
+{title:"わたしの未成年観測 (Diary of Underage Observation)",artist:"Takeaki Wada",cover:"images/diary.jpeg",file:"music/diary.mp3",lyrics:`みんな 何かがあった
+間違っていても 不幸でも
+何かがあった
+
+わたしは
+わたしには 何もない
+もうずっと 長い間
+わたしはからっぽだった
+
+(Everyone had something.
+Whether it be mistakes or regrets,
+They had something.
+I...
+I have nothing.
+For so, so long...
+I've had nothing.)`},
+{title:"ひとごろしのバケモノ (Murder Monster)",artist:"Takeaki Wada",cover:"images/monster.jpeg",file:"music/monster.mp3",lyrics:`なかないでいいよ
+自分で選んだ初めてのことだ
+きみにであえて
+しあわせだったよ
+
+(You shouldn't cry
+It was the first thing I've decided for myself
+Because I got to know you
+I was happy)`},
+{title:"命に嫌われている。 (Hated by Life)",artist:"Hatsune Miku",cover:"images/save.png",file:"music/hate.mp3",lyrics:`実際自分は死んでもよくて周りが死んだら悲しくて
+「それが嫌だから」っていうエゴなんです。
+他人が生きてもどうでもよくて
+誰かを嫌うこともファッションで
+それでも「平和に生きよう」
+なんて素敵なことでしょう。
+画面の先では誰かが死んで
+
+僕らは命に嫌われている。
+
+(Frankly I don't give a sh** if I'm going to die by myself
+I'd feel sad tho if those around me died
+It's just an ego drive to "Not make ourselves sad"
+We don't care if strangers live
+It also seems that hating someone is like fashion or trend
+Still, people say, "Let's live in peace."
+Certainly lovely isn't it?
+Someone is dying on the other side of the screen,
+
+We all hated by life)`}
+];
+
+var audio=document.getElementById("songAudio");
+var currentSong=-1;
+
+function createMusic(){
+var display=document.getElementById("music-display");
+
+songs.forEach(function(song,index){
+var card=document.createElement("div");
+card.className="music-card";
+
+var coverContent;
+
+if(song.cover){
+coverContent='<img src="'+song.cover+'" alt="'+song.title+' cover">';
+}else{
+coverContent='<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#F3EBDD;font-family:forum,sans-serif;font-size:12px;text-align:center;padding:8px;">No cover</div>';
+}
+
+card.innerHTML='<div class="cd" id="cd'+index+'" onclick="openLyrics('+index+')">'+coverContent+'</div><div class="music-info"><h3>'+song.title+'</h3><p>'+song.artist+'</p></div>';
+
+display.appendChild(card);
+});
+}
+
+function openLyrics(index){
+if(currentSong===index && !audio.paused){
+audio.pause();
+return;
+}
+
+audio.pause();
+audio.currentTime=0;
+currentSong=index;
+
+document.getElementById("lyricsText").textContent=songs[index].lyrics;
+document.getElementById("lyricsOverlay").classList.add("show");
+
+audio.src=songs[index].file;
+audio.play().catch(function(){
+});
+}
+
+function closeLyrics(){
+audio.pause();
+audio.currentTime=0;
+document.getElementById("lyricsOverlay").classList.remove("show");
+currentSong=-1;
+}
+
+document.getElementById("lyricsClose").addEventListener("click",function(event){
+event.stopPropagation();
+closeLyrics();
+});
+
+document.getElementById("lyricsOverlay").addEventListener("click",function(event){
+if(event.target===this){
+closeLyrics();
+}
+});
+
+document.addEventListener("keydown",function(event){
+if(event.key==="Escape"){
+closeLyrics();
+}
+});
+
+window.onscroll=function(){
+var scrollTop=document.documentElement.scrollTop;
+var scrollHeight=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+var progress=0;
+
+if(scrollHeight>0){
+progress=(scrollTop/scrollHeight)*100;
+}
+
+var bar=document.getElementById("progress-bar");
+
+if(bar){
+bar.style.width=progress+"%";
+}
+};
+
+createMusic();
+</script>
+</body>
+</html>
