@@ -1,0 +1,912 @@
+
+@font-face{
+font-family:kayce;
+src:url(../fonts/kayce.ttf);
+}
+
+@font-face{
+font-family:gullying;
+src:url(../fonts/gullying.ttf);
+}
+
+@font-face{
+font-family:forum;
+src:url(../fonts/forum.ttf);
+}
+
+@font-face{
+font-family:missfitzpatrick;
+src:url(../fonts/missfitzpatrick.ttf);
+}
+
+@font-face{
+font-family:rusticroadway;
+src:url("../fonts/rusticroadway.otf") format("opentype");
+}
+
+body{
+background-color:#ffffff;
+background-image:url("../images/background.jpeg");
+background-repeat:repeat;
+background-position:center;
+background-attachment:fixed;
+font-family:forum,sans-serif;
+color:#741213;
+margin:0;
+padding:0;
+}
+
+h1,h2,h3{
+font-family:gullying,sans-serif;
+color:#741213;
+}
+
+h1{font-size:40px;}
+h2{font-size:30px;}
+h3{font-size:24px;}
+
+p{line-height:20px;}
+
+a{
+color:#741213;
+text-decoration:none;
+}
+
+a:hover{
+text-decoration:underline;
+}
+
+a.menulink{
+color:#741213;
+text-decoration:none;
+font-family:kayce,sans-serif;
+font-size:24px;
+}
+
+a.menulink:hover{
+color:#4a0a0b;
+text-decoration:none;
+}
+
+th{
+background-color:#ffffff;
+color:#741213;
+text-align:left;
+}
+
+small{
+color:#741213;
+}
+
+/* LADYBUGS AROUND WELCOME HEADING */
+
+.welcome-heading{
+position:relative;
+text-align:center;
+padding:35px 20px;
+}
+
+.welcome-heading h1{
+margin:10px 0;
+}
+
+.welcome-bug{
+position:absolute;
+height:auto;
+width:35px;
+}
+
+.bug-one{
+top:0;
+left:10%;
+}
+
+.bug-two{
+top:0;
+right:10%;
+}
+
+.bug-three{
+top:50%;
+left:0;
+}
+
+.bug-four{
+top:50%;
+right:0;
+}
+
+.bug-five{
+bottom:0;
+left:48%;
+}
+
+/* SCROLL PROGRESS BAR */
+
+#progress-container{
+width:100%;
+height:6px;
+background-color:#BAD7B9;
+position:fixed;
+top:0;
+left:0;
+z-index:1000;
+}
+
+#progress-bar{
+height:6px;
+width:0%;
+background-color:#741213;
+}
+
+/* FAMILY AND FRIENDS SCRAPBOOK */
+
+.memory-heading{
+text-align:center;
+padding:35px 20px;
+background-color:#ffffff;
+border:2px dashed #741213;
+margin-top:25px;
+}
+
+.memory-heading h1{
+font-family:gullying,sans-serif;
+font-size:48px;
+margin:10px;
+}
+
+.memory-label{
+font-family:kayce,sans-serif;
+font-size:22px;
+}
+
+/* STRAWBERRY HEARTS ALONG BOTH SIDES */
+
+.side-hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+pointer-events:none;
+z-index:2;
+}
+
+.side-heart{
+position:absolute;
+width:40px;
+height:auto;
+}
+
+.heart-left-one{
+left:3%;
+top:15%;
+transform:rotate(-15deg);
+}
+
+.heart-left-two{
+left:5%;
+top:45%;
+width:32px;
+transform:rotate(12deg);
+}
+
+.heart-left-three{
+left:2%;
+top:78%;
+width:38px;
+transform:rotate(-10deg);
+}
+
+.heart-right-one{
+right:3%;
+top:25%;
+transform:rotate(15deg);
+}
+
+.heart-right-two{
+right:5%;
+top:58%;
+width:32px;
+transform:rotate(-12deg);
+}
+
+.heart-right-three{
+right:2%;
+top:88%;
+width:38px;
+transform:rotate(10deg);
+}
+
+.family-card{
+background-color:#ffffff;
+border:2px solid #741213;
+padding:25px;
+margin:20px 0;
+box-shadow:6px 6px 0px #BAD7B9;
+}
+
+.friend-card{
+background-color:#BAD7B9;
+border:2px solid #741213;
+padding:25px;
+margin:20px 0;
+box-shadow:6px 6px 0px #741213;
+}
+
+.family-card h2,
+.friend-card h2{
+text-align:center;
+margin-top:10px;
+margin-bottom:20px;
+}
+
+.section-label{
+text-align:center;
+font-family:kayce,sans-serif;
+font-size:19px;
+letter-spacing:2px;
+color:#741213;
+}
+
+.scrapbook-photo{
+background-color:#ffffff;
+border:1px solid #741213;
+padding:12px;
+width:85%;
+box-shadow:3px 4px 8px rgba(0,0,0,0.2);
+}
+
+.scrapbook-photo img{
+display:block;
+width:100%;
+height:auto;
+border:1px solid #BAD7B9;
+}
+
+.scrapbook-photo p{
+text-align:center;
+font-family:kayce,sans-serif;
+font-size:19px;
+margin:10px 0 2px 0;
+}
+
+.tilted-left{
+transform:rotate(-2deg);
+}
+
+.tilted-right{
+transform:rotate(2deg);
+}
+
+.memory-note{
+background-color:#f8f3e9;
+border:2px dashed #741213;
+padding:20px;
+text-align:center;
+}
+
+.memory-note h3{
+margin-top:0;
+}
+
+.family-members{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:12px;
+margin-top:25px;
+}
+
+.family-name{
+background-color:#BAD7B9;
+border:1px solid #741213;
+padding:12px 16px;
+text-align:center;
+font-family:forum,sans-serif;
+font-size:17px;
+}
+
+.family-name small{
+display:block;
+font-family:forum,sans-serif;
+font-size:13px;
+margin-top:5px;
+}
+
+.ending-note{
+background-color:#ffffff;
+border:2px dashed #741213;
+padding:20px;
+margin:25px 0;
+text-align:center;
+}
+
+.ending-note p{
+font-family:kayce,sans-serif;
+font-size:20px;
+}
+
+.ending-note h2{
+margin:5px;
+}
+
+/* FAVOURITES PAGE */
+
+.fav-intro{
+text-align:center;
+padding:50px 20px 35px;
+}
+
+.fav-intro h1{
+font-family:gullying,sans-serif;
+font-size:48px;
+margin:10px;
+}
+
+.fav-intro p{
+font-family:forum,sans-serif;
+font-size:17px;
+}
+
+.fav-navigation{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+padding:15px;
+margin:0 auto 35px;
+}
+
+.fav-navigation a{
+text-decoration:none;
+color:#741213;
+background:#BAD7B9;
+padding:9px 20px;
+border-radius:25px;
+font-family:forum,sans-serif;
+transition:0.3s;
+}
+
+.fav-navigation a:hover{
+background:#741213;
+color:white;
+}
+
+.fav-section{
+width:88%;
+max-width:1150px;
+margin:0 auto;
+padding:45px 0 65px;
+}
+
+.section-heading{
+text-align:center;
+margin-bottom:35px;
+}
+
+.section-heading h2{
+font-family:gullying,sans-serif;
+font-size:38px;
+margin:0 0 8px;
+}
+
+.section-heading p{
+font-family:forum,sans-serif;
+font-size:16px;
+margin:0;
+}
+
+/* MUSIC */
+
+.music-section{
+width:100%;
+max-width:none;
+background:transparent;
+padding:45px max(6%,20px) 55px;
+box-sizing:border-box;
+}
+
+.music-display{
+display:flex;
+flex-direction:column;
+gap:16px;
+max-width:850px;
+margin:auto;
+}
+
+.music-card{
+display:flex;
+align-items:center;
+gap:22px;
+padding:12px 18px;
+background:transparent;
+border-radius:10px;
+font-family:forum,sans-serif;
+transition:0.3s;
+}
+
+.music-card:hover{
+transform:translateX(5px);
+background:transparent;
+}
+
+.cd{
+width:88px;
+height:88px;
+min-width:88px;
+border-radius:50%;
+position:relative;
+cursor:pointer;
+overflow:hidden;
+box-shadow:3px 4px 9px rgba(0,0,0,0.25);
+background:#333;
+animation:cdSpin 7s linear infinite;
+}
+
+.cd img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:50%;
+}
+
+.cd:after{
+content:"";
+position:absolute;
+width:19px;
+height:19px;
+border-radius:50%;
+background:#F3EBDD;
+border:2px solid rgba(0,0,0,0.3);
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+box-shadow:inset 0 0 3px rgba(0,0,0,0.25);
+}
+
+.music-card:nth-child(1) .cd{
+animation-duration:6s;
+}
+
+.music-card:nth-child(2) .cd{
+animation-duration:9s;
+animation-direction:reverse;
+}
+
+.music-card:nth-child(3) .cd{
+animation-duration:7s;
+}
+
+.music-card:nth-child(4) .cd{
+animation-duration:11s;
+animation-direction:reverse;
+}
+
+.music-card:nth-child(5) .cd{
+animation-duration:8s;
+}
+
+.music-card:nth-child(6) .cd{
+animation-duration:10s;
+animation-direction:reverse;
+}
+
+.music-card:nth-child(7) .cd{
+animation-duration:5s;
+}
+
+.music-card:nth-child(8) .cd{
+animation-duration:12s;
+animation-direction:reverse;
+}
+
+@keyframes cdSpin{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+.music-info{
+flex:1;
+min-width:0;
+}
+
+.music-info h3{
+font-size:19px;
+margin:0 0 5px;
+overflow-wrap:anywhere;
+}
+
+.music-info p{
+font-size:14px;
+margin:0;
+}
+
+.music-info .music-note{
+font-size:12px;
+margin-top:7px;
+color:#806767;
+}
+
+/* ARTISTS */
+
+.artist-display{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.artist-card{
+position:relative;
+height:250px;
+overflow:hidden;
+border-radius:8px;
+background:#BAD7B9;
+}
+
+.artist-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.5s;
+}
+
+.artist-card:hover img{
+transform:scale(1.08);
+}
+
+.artist-caption{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+padding:25px 10px 15px;
+background:linear-gradient(transparent,rgba(30,15,15,0.85));
+color:white;
+font-family:forum,sans-serif;
+text-align:center;
+}
+
+.artist-caption h3{
+margin:0;
+font-size:20px;
+}
+
+.artist-caption p{
+margin:5px 0 0;
+font-size:13px;
+}
+
+/* COLOURS */
+
+.colour-display{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+max-width:850px;
+margin:auto;
+}
+
+.colour-card{
+text-align:center;
+font-family:forum,sans-serif;
+}
+
+.colour-swatch{
+height:180px;
+border-radius:8px;
+box-shadow:3px 5px 10px rgba(0,0,0,0.12);
+transition:0.3s;
+}
+
+.colour-card:hover .colour-swatch{
+transform:translateY(-7px);
+}
+
+.colour-card h3{
+font-size:18px;
+margin:12px 0 4px;
+}
+
+.colour-card p{
+font-size:13px;
+margin:0;
+}
+
+/* FLOWER */
+
+.flower-display{
+display:flex;
+justify-content:center;
+}
+
+.flower-card{
+width:100%;
+max-width:650px;
+text-align:center;
+}
+
+.flower-image{
+height:380px;
+overflow:hidden;
+border-radius:10px;
+background:#BAD7B9;
+box-shadow:4px 7px 15px rgba(0,0,0,0.15);
+}
+
+.flower-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.5s;
+}
+
+.flower-image:hover img{
+transform:scale(1.04);
+}
+
+.flower-card h3{
+font-family:gullying,sans-serif;
+font-size:27px;
+margin:18px 0 5px;
+}
+
+.flower-card p{
+font-family:forum,sans-serif;
+font-size:15px;
+margin:0;
+}
+
+/* ANIMALS */
+
+.animal-display{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.animal-card{
+text-align:center;
+font-family:forum,sans-serif;
+}
+
+.animal-image{
+height:230px;
+overflow:hidden;
+border-radius:10px;
+background:#F3EBDD;
+border:4px solid #BAD7B9;
+}
+
+.animal-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.4s;
+}
+
+.animal-card:hover img{
+transform:scale(1.08);
+}
+
+.animal-card h3{
+font-size:19px;
+margin:12px 0 0;
+}
+
+/* FRUITS */
+
+.fruit-display{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+max-width:850px;
+margin:auto;
+}
+
+.fruit-card{
+text-align:center;
+font-family:forum,sans-serif;
+}
+
+.fruit-image{
+height:190px;
+overflow:hidden;
+border-radius:50%;
+background:#F3EBDD;
+border:4px solid #BAD7B9;
+}
+
+.fruit-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.4s;
+}
+
+.fruit-card:hover img{
+transform:scale(1.12);
+}
+
+.fruit-card h3{
+font-size:18px;
+margin:12px 0 0;
+}
+
+/* MUSIC LYRICS POPUP */
+
+.lyrics-overlay{
+display:none !important;
+position:fixed !important;
+inset:0 !important;
+background:none !important;
+background-color:transparent !important;
+background-image:none !important;
+backdrop-filter:none !important;
+-webkit-backdrop-filter:none !important;
+z-index:3000;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.lyrics-overlay.show{
+display:flex !important;
+background:none !important;
+background-color:transparent !important;
+background-image:none !important;
+}
+
+.lyrics-overlay::before,
+.lyrics-overlay::after{
+display:none !important;
+content:none !important;
+background:none !important;
+}
+
+.lyrics-box{
+width:100%;
+max-width:750px;
+background:none !important;
+background-color:transparent !important;
+background-image:none !important;
+border:none !important;
+border-radius:0;
+padding:35px 25px;
+position:relative;
+text-align:center;
+box-shadow:none !important;
+outline:none !important;
+backdrop-filter:none !important;
+-webkit-backdrop-filter:none !important;
+}
+
+.lyrics-box::before,
+.lyrics-box::after{
+display:none !important;
+content:none !important;
+background:none !important;
+}
+
+.lyrics-text{
+font-family:rusticroadway,sans-serif !important;
+font-size:25px;
+line-height:2;
+font-style:italic;
+color:#741213;
+padding:20px 10px;
+white-space:pre-line;
+background:none !important;
+background-color:transparent !important;
+background-image:none !important;
+box-shadow:none !important;
+animation:lyricsSway 5s ease-in-out infinite;
+}
+
+.lyrics-text::before,
+.lyrics-text::after{
+display:none !important;
+content:none !important;
+background:none !important;
+}
+
+@keyframes lyricsSway{
+0%{
+transform:translateX(0) translateY(0) rotate(0deg);
+}
+25%{
+transform:translateX(5px) translateY(-4px) rotate(0.5deg);
+}
+50%{
+transform:translateX(0) translateY(0) rotate(0deg);
+}
+75%{
+transform:translateX(-5px) translateY(4px) rotate(-0.5deg);
+}
+100%{
+transform:translateX(0) translateY(0) rotate(0deg);
+}
+}
+
+/* RESPONSIVE FAVOURITES PAGE */
+
+@media(max-width:850px){
+.artist-display{
+grid-template-columns:repeat(2,1fr);
+}
+
+.flower-image{
+height:320px;
+}
+}
+
+@media(max-width:600px){
+.fav-intro h1{
+font-size:36px;
+}
+
+.fav-section{
+width:92%;
+}
+
+.section-heading h2{
+font-size:32px;
+}
+
+.music-section{
+padding-left:15px;
+padding-right:15px;
+}
+
+.music-card{
+gap:15px;
+padding:10px;
+}
+
+.cd{
+width:70px;
+height:70px;
+min-width:70px;
+}
+
+.cd:after{
+width:16px;
+height:16px;
+}
+
+.music-info h3{
+font-size:16px;
+}
+
+.colour-display{
+gap:12px;
+}
+
+.colour-swatch{
+height:120px;
+}
+
+.flower-image{
+height:250px;
+}
+
+.animal-display{
+gap:12px;
+}
+
+.animal-image{
+height:145px;
+}
+
+.fruit-display{
+gap:12px;
+}
+
+.fruit-image{
+height:120px;
+}
+
+.lyrics-text{
+font-size:19px;
+}
+}
