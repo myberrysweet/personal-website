@@ -1,4 +1,3 @@
-
 @font-face{
 font-family:kayce;
 src:url(../fonts/kayce.ttf);
@@ -15,13 +14,8 @@ src:url(../fonts/forum.ttf);
 }
 
 @font-face{
-font-family:missfitzpatrick;
-src:url(../fonts/missfitzpatrick.ttf);
-}
-
-@font-face{
-font-family:rusticroadway;
-src:url("../fonts/rusticroadway.otf") format("opentype");
+font-family:sanangel;
+src:url("../fonts/sanangel.otf") format("opentype");
 }
 
 body{
@@ -78,8 +72,6 @@ small{
 color:#741213;
 }
 
-/* LADYBUGS AROUND WELCOME HEADING */
-
 .welcome-heading{
 position:relative;
 text-align:center;
@@ -121,8 +113,6 @@ bottom:0;
 left:48%;
 }
 
-/* SCROLL PROGRESS BAR */
-
 #progress-container{
 width:100%;
 height:6px;
@@ -138,8 +128,6 @@ height:6px;
 width:0%;
 background-color:#741213;
 }
-
-/* FAMILY AND FRIENDS SCRAPBOOK */
 
 .memory-heading{
 text-align:center;
@@ -159,8 +147,6 @@ margin:10px;
 font-family:kayce,sans-serif;
 font-size:22px;
 }
-
-/* STRAWBERRY HEARTS ALONG BOTH SIDES */
 
 .side-hearts{
 position:fixed;
@@ -331,8 +317,6 @@ font-size:20px;
 margin:5px;
 }
 
-/* FAVOURITES PAGE */
-
 .fav-intro{
 text-align:center;
 padding:50px 20px 35px;
@@ -396,8 +380,6 @@ font-family:forum,sans-serif;
 font-size:16px;
 margin:0;
 }
-
-/* MUSIC */
 
 .music-section{
 width:100%;
@@ -528,8 +510,6 @@ margin-top:7px;
 color:#806767;
 }
 
-/* ARTISTS */
-
 .artist-display{
 display:grid;
 grid-template-columns:repeat(4,1fr);
@@ -577,8 +557,6 @@ margin:5px 0 0;
 font-size:13px;
 }
 
-/* COLOURS */
-
 .colour-display{
 display:grid;
 grid-template-columns:repeat(3,1fr);
@@ -612,8 +590,6 @@ margin:12px 0 4px;
 font-size:13px;
 margin:0;
 }
-
-/* FLOWER */
 
 .flower-display{
 display:flex;
@@ -657,8 +633,6 @@ font-size:15px;
 margin:0;
 }
 
-/* ANIMALS */
-
 .animal-display{
 display:grid;
 grid-template-columns:repeat(3,1fr);
@@ -693,8 +667,6 @@ transform:scale(1.08);
 font-size:19px;
 margin:12px 0 0;
 }
-
-/* FRUITS */
 
 .fruit-display{
 display:grid;
@@ -733,17 +705,13 @@ font-size:18px;
 margin:12px 0 0;
 }
 
-/* MUSIC LYRICS POPUP */
-
 .lyrics-overlay{
-display:none !important;
-position:fixed !important;
-inset:0 !important;
-background:none !important;
-background-color:transparent !important;
-background-image:none !important;
-backdrop-filter:none !important;
--webkit-backdrop-filter:none !important;
+display:none;
+position:fixed;
+inset:0;
+background:transparent;
+backdrop-filter:none;
+-webkit-backdrop-filter:none;
 z-index:3000;
 justify-content:center;
 align-items:center;
@@ -751,63 +719,57 @@ padding:20px;
 }
 
 .lyrics-overlay.show{
-display:flex !important;
-background:none !important;
-background-color:transparent !important;
-background-image:none !important;
+display:flex;
+background:transparent;
 }
 
 .lyrics-overlay::before,
 .lyrics-overlay::after{
-display:none !important;
-content:none !important;
-background:none !important;
+display:none;
+content:none;
+background:none;
 }
 
 .lyrics-box{
 width:100%;
 max-width:750px;
-background:none !important;
-background-color:transparent !important;
-background-image:none !important;
-border:none !important;
+background:transparent;
+border:none;
 border-radius:0;
 padding:35px 25px;
 position:relative;
 text-align:center;
-box-shadow:none !important;
-outline:none !important;
-backdrop-filter:none !important;
--webkit-backdrop-filter:none !important;
+box-shadow:none;
+outline:none;
+backdrop-filter:none;
+-webkit-backdrop-filter:none;
 }
 
 .lyrics-box::before,
 .lyrics-box::after{
-display:none !important;
-content:none !important;
-background:none !important;
+display:none;
+content:none;
+background:none;
 }
 
 .lyrics-text{
-font-family:rusticroadway,sans-serif !important;
+font-family:sanangel,sans-serif;
 font-size:25px;
 line-height:2;
 font-style:italic;
 color:#741213;
 padding:20px 10px;
 white-space:pre-line;
-background:none !important;
-background-color:transparent !important;
-background-image:none !important;
-box-shadow:none !important;
+background:transparent;
+box-shadow:none;
 animation:lyricsSway 5s ease-in-out infinite;
 }
 
 .lyrics-text::before,
 .lyrics-text::after{
-display:none !important;
-content:none !important;
-background:none !important;
+display:none;
+content:none;
+background:none;
 }
 
 @keyframes lyricsSway{
@@ -827,8 +789,6 @@ transform:translateX(-5px) translateY(4px) rotate(-0.5deg);
 transform:translateX(0) translateY(0) rotate(0deg);
 }
 }
-
-/* RESPONSIVE FAVOURITES PAGE */
 
 @media(max-width:850px){
 .artist-display{

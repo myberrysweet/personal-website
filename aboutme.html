@@ -474,7 +474,7 @@ z-index:999;
 </tr>
 </table>
 <audio id="background-music" loop autoplay>
-<source src="music/weezer.mpeg" type="audio/mpeg">
+<source src="music/weezer.mpeg" type="audio/mpeg" />
 Your browser does not support audio playback.
 </audio>
 <div class="meimei-screen" id="meimei-screen">
@@ -490,11 +490,11 @@ Your browser does not support audio playback.
 <h2>Me, Myself &amp; I</h2>
 <div class="video-container paused" id="video-container">
 <video class="about-video" id="about-video" preload="metadata">
-<source src="video/aboutme.mp4" type="video/mp4">
+<source src="video/aboutme.mp4" type="video/mp4" />
 Your browser does not support video playback.
 </video>
 <button type="button" class="video-play-button" id="video-play-button" aria-label="Play video" onclick="toggleVideo()">
-<span id="video-button-icon">▶</span>
+<span id="video-button-icon">&#9654;</span>
 </button>
 </div>
 <p class="video-caption">A little glimpse into my world.</p>
@@ -516,7 +516,7 @@ Your browser does not support video playback.
 <div class="paper-note">
 <h3>Currently</h3>
 <p>Pursuing a Diploma in Library Informatics at UiTM Kedah.</p>
-<p class="note-label">2025 – present</p>
+<p class="note-label">2025 &ndash; present</p>
 </div>
 </div>
 <div class="photo-collage-center">
@@ -545,14 +545,14 @@ Your browser does not support video playback.
 <p>I find comfort in the little things, having something to look forward to, revisiting old memories and appreciating the quiet moments that make life special.</p>
 </div>
 </div>
-<span class="collage-sticker sticker-two">♡</span>
+<span class="collage-sticker sticker-two">&#9825;</span>
 </div>
 <div class="collage-bottom">
 <p>click the photos to see more</p>
 </div>
 </div>
 <div class="about-card quote-section">
-<div class="quote-mark">“</div>
+<div class="quote-mark">&ldquo;</div>
 <p class="quote-text">
 I am a library of everything i have ever loved.
 </p>
@@ -645,17 +645,17 @@ aboutVideo.pause();
 aboutVideo.addEventListener("play",function(){
 videoContainer.classList.remove("paused");
 videoContainer.classList.add("playing");
-videoButtonIcon.textContent="Ⅱ";
+videoButtonIcon.textContent="&#8214;";
 });
 aboutVideo.addEventListener("pause",function(){
 videoContainer.classList.remove("playing");
 videoContainer.classList.add("paused");
-videoButtonIcon.textContent="▶";
+videoButtonIcon.textContent="&#9654;";
 });
 aboutVideo.addEventListener("ended",function(){
 videoContainer.classList.remove("playing");
 videoContainer.classList.add("paused");
-videoButtonIcon.textContent="▶";
+videoButtonIcon.textContent="&#9654;";
 });
 window.onscroll=function(){
 var scrollTop=document.documentElement.scrollTop;
