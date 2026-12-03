@@ -657,17 +657,17 @@ aboutVideo.pause();
 aboutVideo.addEventListener("play",function(){
 videoContainer.classList.remove("paused");
 videoContainer.classList.add("playing");
-videoButtonIcon.textContent="&#8214;";
+videoButtonIcon.textContent="\u23F8";
 });
 aboutVideo.addEventListener("pause",function(){
 videoContainer.classList.remove("playing");
 videoContainer.classList.add("paused");
-videoButtonIcon.textContent="&#9654;";
+videoButtonIcon.textContent="\u25B6";
 });
 aboutVideo.addEventListener("ended",function(){
 videoContainer.classList.remove("playing");
 videoContainer.classList.add("paused");
-videoButtonIcon.textContent="&#9654;";
+videoButtonIcon.textContent="\u25B6";
 });
 window.onscroll=function(){
 var scrollTop=document.documentElement.scrollTop;
